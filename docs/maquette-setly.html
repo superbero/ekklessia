@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette Setly dans Ekklesia</title>
+<style>/* =====================================================================
+   EKKLESIA — feuille de style de l'espace membres
+   Pensée téléphone d'abord : les règles de base sont pour petit écran,
+   la section « Ordinateur » en bas les adapte aux grands écrans.
+   Style sobre : l'orange de l'église sert d'accent (lien actif, boutons),
+   pas de fond coloré partout.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. COULEURS ET POLICES (les mêmes que le site de l'église)
+   Pour changer l'apparence, c'est ici et nulle part ailleurs.
+   --------------------------------------------------------------------- */
+:root {
+  --fond: #f5f4f2;          /* fond de la page, gris très clair et chaud */
+  --carte: #ffffff;         /* fond des cartes */
+  --encre: #1f1a17;         /* texte principal, presque noir */
+  --discret: #6b635d;       /* texte secondaire */
+  /* Orange doux, choisi par Shirel (proposition B du nuancier).
+     Trop clair pour du texte blanc dessus ou pour écrire avec : les boutons
+     ont un texte foncé, et les liens utilisent --orange-texte, plus soutenu. */
+  --orange: #f39150;        /* accent : fonds de boutons, soulignés, icônes */
+  --orange-fonce: #ec7f3a;  /* orange au survol des boutons */
+  --orange-texte: #a34a12;  /* texte et liens orange, lisibles sur fond clair */
+  --ambre: #d86a26;         /* contour au focus clavier */
+  --ligne: #e3dfdb;         /* bordures fines */
+  --survol: #efedea;        /* fond d'un lien survolé */
+  --rayon: 6px;             /* arrondi discret des cartes et boutons */
+  --titres: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --texte: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --hauteur-barre: 62px;    /* hauteur de la barre du bas (téléphone) */
+}
+
+/* Polices hébergées chez nous (public/assets/fonts) et pas chez Google :
+   aucune adresse IP de visiteur n'est envoyée à un tiers (RGPD).
+   Un seul fichier par police contient toutes les graisses (police « variable »). */
+@font-face {
+  font-family: "Montserrat";
+  src: url("file:///Applications/MAMP/htdocs/eglisedereveil/public/assets/fonts/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap; /* le texte s'affiche tout de suite, la police arrive ensuite */
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("file:///Applications/MAMP/htdocs/eglisedereveil/public/assets/fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------
+   2. BASE
+   --------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 { font-family: var(--titres); line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: 1.4rem; font-weight: 700; margin: 0 0 1.25rem; }
+h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .75rem; }
+
+a { color: var(--orange-texte); }
+
+/* Contour bien visible pour qui navigue au clavier */
+:focus-visible { outline: 2px solid var(--ambre); outline-offset: 2px; }
+
+.discret { color: var(--discret); }
+
+.icone { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* ---------------------------------------------------------------------
+   3. EN-TÊTE
+   --------------------------------------------------------------------- */
+.entete {
+  position: sticky;           /* reste visible quand on fait défiler */
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top)); /* sous l'encoche des iPhone */
+  background: var(--carte);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--encre);
+  text-decoration: none;
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.marque img { height: 28px; width: auto; }
+
+/* Rond avec les initiales (Mon compte) */
+.pastille {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--encre);
+  color: #fff;
+  font-family: var(--titres);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------
+   4. CONTENU
+   --------------------------------------------------------------------- */
+.contenu {
+  padding: 24px 16px;
+  /* place pour ne pas être caché par la barre du bas */
+  padding-bottom: calc(var(--hauteur-barre) + 24px + env(safe-area-inset-bottom));
+  min-width: 0; /* évite qu'un contenu trop large ne déborde de la grille */
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.carte p:last-child { margin-bottom: 0; }
+
+.sous-titre {
+  margin: -.75rem 0 1.5rem;
+  color: var(--discret);
+}
+
+/* Raccourcis vers les modules (tableau de bord) */
+.grille-raccourcis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.raccourci {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  color: var(--encre);
+  text-decoration: none;
+  font-weight: 600;
+}
+.raccourci .icone { color: var(--discret); }
+.raccourci:hover { border-color: var(--encre); }
+
+/* Titre du module + onglets (une brique = un onglet), soulignés */
+.module-tete h1 { margin-bottom: .5rem; }
+.onglets {
+  display: flex;
+  gap: 24px;
+  margin: 0 -16px 24px;     /* va jusqu'aux bords de l'écran sur téléphone */
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ligne);
+  overflow-x: auto;         /* trop d'onglets → on fait glisser du doigt */
+  scrollbar-width: none;
+}
+.onglets a {
+  flex-shrink: 0;
+  padding: 10px 0;
+  margin-bottom: -1px;      /* le soulignement recouvre la ligne grise */
+  border-bottom: 2px solid transparent;
+  color: var(--discret);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.onglets a:hover { color: var(--encre); }
+.onglets a.actif { color: var(--encre); border-bottom-color: var(--orange); }
+
+.bouton {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--rayon);
+  /* Blanc, écriture et bordure orange (demande de Shirel). La bordure est une
+     ombre intérieure : elle n'agrandit pas le bouton. */
+  background: var(--carte);
+  color: var(--orange);
+  box-shadow: inset 0 0 0 1.5px var(--orange);
+  font: 500 15px var(--texte);   /* un peu moins gras qu'avant (demande de Shirel) */
+  text-decoration: none;
+  cursor: pointer;
+}
+.bouton:hover { background: #fff3ea; color: var(--orange-fonce); box-shadow: inset 0 0 0 1.5px var(--orange-fonce); }
+
+.pied {
+  margin-top: 40px;
+  font-size: 13px;
+  color: var(--discret);
+}
+
+/* ---------------------------------------------------------------------
+   5. MENU — sur téléphone : panneau qui monte du bas
+   --------------------------------------------------------------------- */
+.menu {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 8px 12px calc(24px + env(safe-area-inset-bottom));
+  background: var(--carte);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, .12);
+  transform: translateY(100%);   /* caché sous l'écran */
+  visibility: hidden;
+  transition: transform .2s ease, visibility .2s;
+}
+.menu.ouvert { transform: none; visibility: visible; }
+
+.menu-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 4px;
+  font-family: var(--titres);
+  font-size: 15px;
+}
+.menu-fermer {
+  border: 0;
+  background: none;
+  padding: 6px;
+  color: var(--discret);
+  cursor: pointer;
+}
+
+/* Les pages communes sont déjà dans la barre du bas sur téléphone */
+.menu-communs { display: none; }
+
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: var(--rayon);
+  color: var(--encre);
+  text-decoration: none;
+  font-size: 15px;
+}
+.menu a .icone { color: var(--discret); }
+.menu a:hover { background: var(--survol); }
+/* Lien actif : fond gris et petit trait orange à gauche */
+.menu a.actif { background: var(--survol); font-weight: 600; box-shadow: inset 3px 0 0 var(--orange); }
+.menu a.actif .icone { color: var(--orange); }
+
+.menu-section {
+  margin: 18px 10px 6px;
+  font-family: var(--titres);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--discret);
+}
+
+/* Fond sombre derrière le panneau ouvert */
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(31, 26, 23, .3);
+}
+
+/* Barre fixe en bas (téléphone) */
+.barre-bas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  height: calc(var(--hauteur-barre) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--carte);
+  border-top: 1px solid var(--ligne);
+}
+.barre-bas a, .barre-bas button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  background: none;
+  color: var(--discret);
+  text-decoration: none;
+  font: 600 11px var(--texte);
+  cursor: pointer;
+}
+.barre-bas .actif { color: var(--encre); }
+.barre-bas .actif .icone { color: var(--orange); }
+
+/* ---------------------------------------------------------------------
+   6. ORDINATEUR (écrans de 900px et plus)
+   Le menu devient une colonne fixe à gauche ; plus de barre du bas.
+   --------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .entete { padding-inline: 24px; }
+
+  .cadre {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+  }
+
+  .menu {
+    position: sticky;
+    top: 55px;                     /* juste sous l'en-tête */
+    align-self: start;
+    height: calc(100vh - 55px);
+    max-height: none;
+    padding: 20px 12px;
+    border-radius: 0;
+    border-right: 1px solid var(--ligne);
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+  .menu-tete { display: none; }
+  .menu-communs { display: block; }
+
+  .barre-bas, .voile { display: none; }
+
+  .contenu { padding: 32px 40px 40px; max-width: 960px; }
+  .onglets { margin: 0 0 28px; padding: 0; }
+}
+
+/* ---------------------------------------------------------------------
+   7. PAGES SEULES (sans menu) — ex. connexion de test
+   --------------------------------------------------------------------- */
+.page-seule { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+.carte-seule {
+  width: 100%;
+  max-width: 400px;
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  padding: 28px;
+}
+.carte-seule h1 { margin-top: 1.25rem; }
+
+.bouton-lien {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--discret);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------
+   8. FORMULAIRES
+   --------------------------------------------------------------------- */
+.formulaire { display: grid; gap: 16px; }
+.carte-seule .formulaire { margin-top: 8px; }
+
+.champ { display: grid; gap: 5px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.champ label, .champ legend { font-weight: 600; font-size: 15px; padding: 0; }
+.champ input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;            /* 16px minimum : sinon l'iPhone zoome sur le champ */
+}
+.champ input:focus { border-color: var(--encre); outline: none; box-shadow: 0 0 0 3px rgba(31, 26, 23, .08); }
+
+.aide { margin: 0; font-size: 14px; color: var(--discret); }
+
+/* Champ en erreur : bordure et message en rouge */
+.en-erreur input { border-color: #c92a2a; }
+.erreur-champ { margin: 0; font-size: 14px; color: #c92a2a; }
+
+.case { display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; }
+.case input { width: 18px; height: 18px; margin: 0; accent-color: var(--orange); }
+fieldset.champ .case { padding: 4px 0; font-weight: 400; }
+
+/* Deux champs côte à côte (prénom / nom), l'un sous l'autre sur petit écran */
+.deux-colonnes { display: grid; gap: 16px; }
+@media (min-width: 480px) { .deux-colonnes { grid-template-columns: 1fr 1fr; } }
+
+/* Piège à robots : sorti de l'écran (pas display:none, que certains robots repèrent) */
+.piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.bouton-large { width: 100%; padding: 11px 16px; }
+.bouton-petit { padding: 6px 12px; font-size: 14px; }
+.bouton-danger { background: #c92a2a; color: #fff; box-shadow: none; font-weight: 600; }
+.bouton-danger:hover { background: #a61e1e; color: #fff; box-shadow: none; }
+.carte-danger { border-color: #f1c0c0; }
+
+.lien-bas { margin: 20px 0 0; font-size: 15px; text-align: center; color: var(--discret); }
+
+/* Messages après une action (succès) ou en cas d'erreur */
+.message { margin: 0 0 16px; padding: 10px 14px; border-radius: var(--rayon); font-size: 15px; }
+.message-succes { background: #ebf5ee; color: #1d6b34; border: 1px solid #c8e6d0; }
+.message-erreur { background: #fdeeee; color: #a61e1e; border: 1px solid #f1c0c0; }
+.formulaire .message { margin: 0; }
+
+/* Listes simples (Mes modules) */
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ligne);
+}
+.liste li:first-child { border-top: 0; padding-top: 0; }
+.liste a { color: var(--encre); font-weight: 600; text-decoration: none; }
+.liste a:hover { color: var(--orange-texte); }
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--survol);
+  color: var(--discret);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-attente { background: #fff4e0; color: #9a5b00; }
+.badge-refuse { background: #fdeeee; color: #a61e1e; }
+
+/* Mon compte et déconnexion, en bas du menu */
+.menu-compte { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ligne); }
+.menu-compte form { margin: 0; }
+.menu-deconnexion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: var(--rayon);
+  background: none;
+  color: var(--discret);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-deconnexion:hover { background: var(--survol); color: var(--encre); }
+
+/* ---------------------------------------------------------------------
+   ADMINISTRATION (étape 4) — et outils réutilisables par toutes les briques
+   --------------------------------------------------------------------- */
+
+/* Bouton discret, pour les actions moins importantes qu'« Enregistrer » */
+.bouton-secondaire { background: var(--carte); color: var(--encre); box-shadow: inset 0 0 0 1px #cfc9c3; font-weight: 600; }
+.bouton-secondaire:hover { background: var(--survol); color: var(--encre); box-shadow: inset 0 0 0 1px #cfc9c3; }
+
+/* Plusieurs boutons côte à côte au bout d'une ligne de liste */
+.actions-ligne { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+.actions-ligne form { margin: 0; }
+
+/* Listes déroulantes : même allure que les champs texte */
+.champ select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;            /* 16px minimum : sinon l'iPhone zoome sur le champ */
+}
+.champ select:focus { border-color: var(--encre); outline: none; box-shadow: 0 0 0 3px rgba(31, 26, 23, .08); }
+
+/* Petit champ numérique (ordre d'affichage) */
+input.champ-court {
+  width: 76px;
+  padding: 8px 10px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  font: inherit;
+  font-size: 16px;
+}
+
+/* Un champ et son bouton sur la même ligne (sur ordinateur) */
+.formulaire-ligne { margin-top: 16px; }
+@media (min-width: 480px) {
+  .formulaire-ligne { grid-template-columns: 1fr auto; align-items: end; }
+}
+
+/* Sur téléphone, les boutons d'une ligne passent sous le texte */
+@media (max-width: 479px) {
+  .liste li:has(.actions-ligne) { flex-direction: column; align-items: stretch; }
+  .actions-ligne { justify-content: flex-start; }
+}
+
+/* Badge vert : quelque chose de fait (« Compte validé ») */
+.badge-valide { background: #ebf5ee; color: #1d6b34; }
+
+/* Sous-onglets à l'intérieur d'une brique (ex. Demandes / Tous les comptes) */
+.sous-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.sous-onglets a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--discret);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sous-onglets a:hover { background: var(--survol); color: var(--encre); }
+.sous-onglets a.actif { background: var(--encre); color: #fff; }
+
+/* Carte d'une personne qui attend une décision : nom en titre, infos juste dessous */
+.carte-demande h2 { margin-bottom: 2px; }
+.carte-demande > .discret { margin-top: 0; }
+
+/* ---------------------------------------------------------------------
+   BRIQUE MEMBRES (étape 5)
+   --------------------------------------------------------------------- */
+
+/* Rôle propre au module (chantre, pianiste…), plus discret que « Responsable » */
+.badge-role { background: var(--survol); color: var(--encre); font-weight: 500; }
+
+/* Le bouton « Rôles » déplie la liste des rôles à cocher, sous la ligne */
+.choix-roles summary { list-style: none; }
+.choix-roles summary::-webkit-details-marker { display: none; }
+.choix-roles[open] summary { background: var(--survol); }
+.choix-roles form {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  gap: 8px;
+}
+/* Ligne dont le bouton « Rôles » est ouvert : la liste prend toute la largeur */
+.ligne-membre:has(.choix-roles[open]) { flex-wrap: wrap; }
+.ligne-membre:has(.choix-roles[open]) .actions-ligne { width: 100%; justify-content: flex-start; }
+.ligne-membre:has(.choix-roles[open]) .choix-roles { width: 100%; }
+
+/* Renommer un rôle : le champ et son bouton sur la même ligne */
+.renommer-role { display: flex; gap: 8px; align-items: center; flex: 1; min-width: 0; }
+.renommer-role input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  font: inherit;
+  font-size: 16px;
+}
+
+/* ---------------------------------------------------------------------
+   BRIQUE PLANNING (étape 6)
+   --------------------------------------------------------------------- */
+
+/* En-tête d'une carte de culte ou de poste : titre à gauche, bouton à droite */
+.tete-culte { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.tete-culte h2 { margin-bottom: 0; }
+.tete-culte p { margin: 2px 0 0; }
+.tete-culte form { margin: 0; flex-shrink: 0; }
+
+/* Une ligne par poste : le nom à gauche, qui sert à droite */
+.liste-postes li { align-items: flex-start; }
+.liste-postes .nom-poste { font-weight: 600; flex-shrink: 0; }
+.liste-postes .qui { text-align: right; }
+
+/* « Paul a refusé » : bien visible pour le responsable */
+.refus { color: #a61e1e; font-size: 14px; }
+p.refus { margin: 0 0 8px; }
+
+/* Poste dont on n'a pas besoin à ce culte : grisé */
+.poste-inutile { opacity: .65; }
+
+/* Catalogue de postes : nom, rôle, ordre et bouton sur une ligne */
+.ligne-poste { flex-wrap: wrap; }
+.formulaire-poste { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; min-width: 0; }
+.formulaire-poste input[name="nom"] { flex: 1; min-width: 140px; }
+.formulaire-poste input[name="nom"], .formulaire-poste select {
+  padding: 7px 10px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+/* Avertissement avant d'affecter (déjà programmé, indisponible) : jamais bloquant */
+.carte-alerte { border-color: #f5c27a; background: #fffaf0; }
+.carte-alerte p { margin: 0 0 6px; }
+.actions-alerte { justify-content: flex-start; margin-top: 12px; }
+
+/* Bouton « Refuser » discret, à côté de son propre nom */
+.form-refuser { display: inline; margin-left: 8px; }
+.form-refuser .bouton-lien { font-size: 13px; padding: 0; }
+
+/* Raccourci « Mes indisponibilités » au pied du bloc « Mes prochains services » */
+.lien-indisponibilites { margin: 12px 0 0; font-size: 14px; }
+.lien-indisponibilites a { color: var(--discret); }
+
+/* ---------------------------------------------------------------------
+   PLANNING — organiser un culte : un bloc par poste, les personnes en pastilles
+   --------------------------------------------------------------------- */
+.carte-postes { padding-top: 4px; padding-bottom: 4px; }
+
+.bloc-poste {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ligne);
+}
+.bloc-poste:first-child { border-top: 0; }
+.tete-poste { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tete-poste strong { font-size: 16px; }
+.pas-besoin { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--discret); cursor: pointer; }
+.pas-besoin input { accent-color: var(--orange); }
+.bloc-poste .refus { margin: 0; }
+
+/* Sur ordinateur : le poste à gauche, les personnes à droite (comme dans Setly) */
+@media (min-width: 700px) {
+  .bloc-poste { grid-template-columns: 180px 1fr; align-items: start; }
+  .tete-poste { flex-direction: column; align-items: flex-start; }
+  .bloc-poste .refus { grid-column: 2; }
+  .bloc-poste .pilules { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.pilules { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--carte);
+  color: var(--discret);
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.pilule input { width: 16px; height: 16px; margin: 0; accent-color: var(--encre); }
+.pilule small { display: block; font-size: 11px; color: #9a5b00; }
+.pilule:hover { border-color: #cfc9c3; }
+/* Ceux qui ont le bon rôle : encadrés, comme dans Setly */
+.pilule-role { border-color: var(--encre); color: var(--encre); font-weight: 600; }
+/* Cochée : bien visible */
+.pilule:has(input:checked) { background: var(--encre); border-color: var(--encre); color: #fff; }
+.pilule:has(input:checked) small { color: #ffd8a8; }
+.pilule:has(input:checked) input { accent-color: var(--orange); }
+/* Indisponible ou déjà prise ailleurs : petit signal orange */
+.pilule-alerte { border-style: dashed; border-color: #f5c27a; }
+
+.poste-inutile .pilules { opacity: .4; }
+
+/* Le bouton Enregistrer reste visible en bas pendant qu'on fait défiler */
+.barre-enregistrer {
+  position: sticky;
+  bottom: calc(var(--hauteur-barre) + env(safe-area-inset-bottom));
+  z-index: 10;
+  padding: 12px 0;
+  background: linear-gradient(to bottom, rgba(245, 244, 242, 0), var(--fond) 30%);
+}
+@media (min-width: 900px) { .barre-enregistrer { bottom: 0; } }
+
+/* Personnes à confirmer (indisponible, déjà programmée) */
+.case-alerte { align-items: flex-start; padding: 8px 0; border-top: 1px solid #f5e1bf; }
+.case-alerte:first-of-type { border-top: 0; }
+.case-alerte input { margin-top: 3px; }
+
+/* ---------------------------------------------------------------------
+   Flèches ▲▼ pour ranger (comme dans Setly) et gestion d'un module
+   --------------------------------------------------------------------- */
+.fleches { display: inline-flex; flex-direction: column; flex-shrink: 0; }
+.fleches form { margin: 0; display: flex; }
+.fleche {
+  width: 28px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--ligne);
+  background: var(--carte);
+  color: var(--encre);
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fleches > :first-child .fleche, .fleches > .fleche:first-child { border-radius: 5px 5px 0 0; }
+.fleches > :last-child .fleche, .fleches > .fleche:last-child { border-radius: 0 0 5px 5px; border-top: 0; }
+.fleche:hover:not(:disabled) { background: var(--survol); }
+.fleche:disabled { color: #cfc9c3; cursor: default; }
+
+/* Ligne de liste avec flèches à gauche : flèches, puis le contenu qui prend la place */
+.liste-triable li, .liste li:has(> .fleches) { justify-content: flex-start; }
+.liste li:has(> .fleches) > :nth-child(2) { flex: 1; min-width: 0; }
+
+/* Le nom du module, discret : un champ et un petit bouton sur une ligne */
+.renommer-module { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.renommer-module input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--rayon);
+  background: transparent;
+  font: 600 20px var(--titres);
+  color: var(--encre);
+}
+.renommer-module input:hover, .renommer-module input:focus { border-color: #cfc9c3; background: #fff; outline: none; }
+.renommer-module input.en-erreur-champ { border-color: #c92a2a; }
+
+.sous-titre-carte { margin: 16px 0 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--discret); }
+
+/* « + Ajouter un responsable » : se déplie sur les membres du module */
+.ajouter-responsable { margin-top: 8px; }
+.ajouter-responsable summary { cursor: pointer; color: var(--orange-texte); font-weight: 600; font-size: 15px; list-style: none; padding: 6px 0; }
+.ajouter-responsable summary::-webkit-details-marker { display: none; }
+.ajouter-responsable[open] summary { color: var(--encre); }
+.ajouter-responsable .liste { padding-left: 4px; }
+.renommer-role input.en-erreur-champ { border-color: #c92a2a; }
+.ajouter-responsable .renommer-role { margin-top: 6px; }
+
+/* Prévenir l'équipe : un bouton WhatsApp par personne, et le message de groupe */
+.liste-whatsapp { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.desactive { opacity: .5; cursor: default; }
+.message-groupe {
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  font: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+/* Administration › Planning : un culte = une carte ; dedans, chaque service
+   est un encadré bien distinct (fond, trait orange, en-tête), pour voir
+   d'un coup d'œil où finit un service et où commence le suivant. */
+.planning-service {
+  margin-top: 14px;
+  border: 1px solid var(--ligne);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  overflow: hidden;
+}
+.tete-service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--carte);
+  border-bottom: 1px solid var(--ligne);
+}
+.tete-service a {
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--encre);
+  text-decoration: none;
+}
+.tete-service a:hover { color: var(--orange-texte); }
+.planning-service .liste-postes { padding: 4px 14px 8px; }
+.planning-service .liste-postes li { border-top-color: #e9e5e1; }
+
+/* « à pourvoir », « 1 vide », « Complet » : juste le texte en couleur, sans cadre */
+/* Même taille qu'avant, quand ils étaient dans un cadre */
+.texte-attente { color: #9a5b00; font-weight: 600; font-size: 12px; white-space: nowrap; }
+.texte-complet { color: #1d6b34; font-weight: 600; font-size: 12px; white-space: nowrap; }
+
+/* ---------------------------------------------------------------------
+   BRIQUE CALENDRIER (étape 7)
+   --------------------------------------------------------------------- */
+.barre-calendrier { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.barre-calendrier .sous-onglets { margin-bottom: 12px; }
+
+.navigation-mois { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.navigation-mois h2 { margin: 0; flex: 1; text-align: center; }
+
+.carte-mois { padding-left: 8px; padding-right: 8px; }
+.grille-mois { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.nom-jour { text-align: center; font-size: 12px; font-weight: 600; color: var(--discret); padding: 4px 0; }
+.case-jour {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 82px;
+  min-width: 0;
+  padding: 4px;
+  border-radius: var(--rayon);
+  background: var(--fond);
+  color: var(--encre);
+  text-decoration: none;
+  overflow: hidden;
+}
+.case-jour:hover { background: var(--survol); }
+.case-jour.hors-mois { opacity: .4; }
+.case-jour.aujourdhui .numero-jour { background: var(--orange); color: var(--encre); }
+.case-jour.choisi { box-shadow: inset 0 0 0 2px var(--encre); }
+.numero-jour { align-self: flex-start; min-width: 22px; padding: 1px 5px; border-radius: 999px; font-size: 13px; font-weight: 600; text-align: center; }
+
+/* Sur ordinateur : le titre en petit dans la case */
+.pastille-element {
+  display: block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #e7edf6;
+  color: #22406b;
+}
+.pastille-evenement { background: #fff1dc; color: #8a4a06; }
+.pastille-moi { background: var(--encre); color: #fff; }   /* un culte où je sers */
+.plus-elements { font-size: 11px; color: var(--discret); }
+
+/* Sur téléphone : la case est trop petite pour un titre, un point de couleur suffit */
+@media (max-width: 600px) {
+  .case-jour { min-height: 48px; align-items: center; }
+  .numero-jour { align-self: center; }
+  .pastille-element { width: 6px; height: 6px; padding: 0; border-radius: 50%; font-size: 0; }
+  .plus-elements { display: none; }
+}
+
+/* Détail d'un jour et vue liste */
+.liste-calendrier li { justify-content: flex-start; align-items: flex-start; }
+.heure-element { flex: 0 0 92px; font-size: 14px; color: var(--discret); padding-top: 1px; }
+.corps-element { flex: 1; min-width: 0; }
+.description-element { display: inline-block; margin-top: 4px; font-size: 14px; color: var(--encre); }
+.je-sers { color: var(--orange-texte); font-weight: 600; font-size: 14px; }
+.carte-jour h2 { font-size: 16px; margin-bottom: 4px; }
+.carte-aujourdhui { border-left: 4px solid var(--orange); }
+
+/* Calendrier : un jour de la grille est un bouton (il ouvre la fenêtre du jour) */
+button.case-jour { border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+
+/* La fenêtre d'un jour, par-dessus le calendrier */
+.fenetre-jour {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(31, 26, 23, .45);
+}
+.fenetre-jour[hidden] { display: none; }
+.fenetre-contenu {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px 22px 18px;
+  border-radius: 10px;
+  background: var(--carte);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+}
+.fenetre-contenu h2 { margin: 0 32px 12px 0; }
+.fenetre-fermer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  background: none;
+  padding: 6px;
+  color: var(--discret);
+  cursor: pointer;
+}
+/* Sur téléphone, la fenêtre monte du bas, comme le menu */
+@media (max-width: 600px) {
+  .fenetre-jour { align-items: flex-end; padding: 0; }
+  .fenetre-contenu { max-width: none; border-radius: 10px 10px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+
+/* Liste : la case « Masquer les événements habituels » */
+.filtre-liste { margin: 0 0 14px; }
+.filtre-liste .case { font-size: 14px; color: var(--discret); }
+
+/* Lien d'aide repliable, discret : gris, plus petit, souligné (ex. « Comment l'ajouter à mon agenda ? ») */
+.aide-repliee summary { color: var(--discret); font-size: 12px; font-weight: 400; text-decoration: underline; }
+.aide-repliee[open] summary { color: var(--discret); }
+
+/* ---------------------------------------------------------------------
+   BRIQUE FICHIERS (étape 8)
+   --------------------------------------------------------------------- */
+.fil-dossiers { margin: 0 0 12px; font-size: 14px; color: var(--discret); }
+.fil-dossiers a { color: var(--encre); font-weight: 600; text-decoration: none; }
+.fil-dossiers a:hover { color: var(--orange-texte); }
+
+/* En haut du dossier : le chemin à gauche, « Nouveau dossier » et « Déposer » à droite, discrets.
+   Un lien ouvert passe sur toute la largeur, sous le chemin. */
+.tete-dossier { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 12px; }
+.tete-dossier .fil-dossiers { margin: 0; flex: 1; }
+.outils-dossier { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.outils-dossier .ajouter-responsable { margin-top: 0; }
+.outils-dossier .ajouter-responsable summary { padding: 0; }
+.outils-dossier:has(details[open]) { flex-basis: 100%; }
+.outils-dossier details[open] { flex-basis: 100%; order: 1; }
+
+.liste-fichiers li { flex-wrap: wrap; }
+.element-dossier { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.element-dossier .icone { color: var(--orange); }
+.element-fichier { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.element-fichier a { overflow-wrap: anywhere; }
+
+.menu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+.bouton-lien-rouge { color: #a61e1e; }
+
+.form-depot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.form-depot .aide { width: 100%; }
+.progression-depot { width: 100%; font-size: 14px; font-weight: 600; }
+
+/* ---------------------------------------------------------------------
+   BRIQUE PUBLICATIONS (étape 9)
+   --------------------------------------------------------------------- */
+.barre-actions { margin: 0 0 16px; }
+.boutons-article { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.boutons-article form { margin: 0; }
+.carte-etat-article p { margin: 0 0 10px; }
+
+/* Barre d'outils au-dessus du texte : petits boutons collés au champ */
+.barre-texte { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px;
+  border: 1px solid #cfc9c3; border-bottom: 0; border-radius: var(--rayon) var(--rayon) 0 0; background: var(--fond); }
+.barre-texte button { padding: 4px 10px; border: 1px solid transparent; border-radius: 6px; background: transparent;
+  color: var(--encre); font: inherit; font-size: 14px; cursor: pointer; }
+.barre-texte button:hover { background: var(--survol); border-color: var(--ligne); }
+.barre-texte .etat-barre { font-size: 13px; margin-left: 6px; }
+.texte-article-saisie { width: 100%; padding: 10px 12px; border: 1px solid #cfc9c3; border-radius: var(--rayon);
+  background: #fff; color: var(--encre); font: inherit; font-size: 16px; line-height: 1.55; resize: vertical; }
+.barre-texte:not([hidden]) + .texte-article-saisie { border-radius: 0 0 var(--rayon) var(--rayon); }
+.texte-article-saisie:focus { border-color: var(--encre); outline: none; }
+
+/* L'article lu (aperçu et blog) */
+.article h1 { margin: 0 0 4px; }
+.meta-article { margin: 0 0 18px; font-size: 14px; color: var(--discret); }
+.texte-article { line-height: 1.65; overflow-wrap: anywhere; }
+.texte-article h2 { font-size: 1.15rem; margin: 1.4em 0 .5em; }
+.texte-article ul { padding-left: 1.3em; }
+.image-article { margin: 1.2em 0; }
+.image-article img { display: block; max-width: 100%; height: auto; border-radius: var(--rayon); }
+.resume-article h2 { font-size: 1.2rem; margin-bottom: 2px; }
+.resume-article h2 a { color: var(--encre); text-decoration: none; }
+.resume-article .meta-article { margin-bottom: 8px; }
+
+/* Site public provisoire (habillé à l'étape 12) */
+.entete-publique { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 16px; background: var(--carte); border-bottom: 1px solid var(--ligne); }
+.entete-publique nav { display: flex; align-items: center; gap: 16px; }
+.contenu-public { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.contenu-public > h1 { margin: 0 0 16px; }
+
+/* Programmer la publication : jour et heure sur une ligne */
+.programmer { margin-top: 12px; }
+.ligne-programmer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.ligne-programmer input { padding: 6px 10px; border: 1px solid #cfc9c3; border-radius: var(--rayon); font: inherit; font-size: 16px; background: #fff; }
+
+/* ---------------------------------------------------------------------
+   PROJETS : des blocs (titre, notes, to-do) les uns sous les autres
+   --------------------------------------------------------------------- */
+.nouveau-projet { margin: 0 0 16px; }
+.nouveau-projet > summary { display: inline-block; list-style: none; }
+.nouveau-projet > summary::-webkit-details-marker { display: none; }
+.nouveau-projet[open] > summary { margin-bottom: 12px; }
+
+.tete-projet { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.tete-projet h2 { margin: 0; }
+.tete-projet p { margin: 2px 0 0; }
+
+.notes-projet { margin-bottom: 8px; }
+.notes-projet p { margin: 0 0 6px; line-height: 1.55; overflow-wrap: anywhere; }
+.modifier-notes summary { list-style: none; font-size: 13px; padding: 0; }
+.modifier-notes summary::-webkit-details-marker { display: none; }
+.modifier-notes[open] summary { margin-bottom: 10px; }
+.champ textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.champ textarea:focus { border-color: var(--encre); outline: none; box-shadow: 0 0 0 3px rgba(31, 26, 23, .08); }
+
+/* La to-do : téléphone d'abord, la tâche sur toute la largeur, le reste dessous */
+.taches { list-style: none; margin: 0; padding: 0; }
+.tache {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ligne);
+}
+.tache-texte { grid-column: 1 / -1; font-weight: 600; overflow-wrap: anywhere; }
+.tache-qui, .tache-date { font-size: 14px; color: var(--discret); }
+.tache-qui::before, .tache-date::before { content: attr(data-libelle) " : "; }
+.tete-taches { display: none; }
+/* Téléphone : le texte de la tâche reste sur la première ligne, la date dessous */
+.tache-texte { order: -1; }
+.en-retard { color: #a61e1e; font-weight: 600; }
+
+/* Le statut se change directement dans la liste (enregistré tout de suite) */
+.form-etat { margin: 0; }
+.choix-etat {
+  padding: 5px 8px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;            /* 16px minimum : sinon l'iPhone zoome */
+  max-width: 100%;
+}
+.etat-en_cours .choix-etat { background: #fff4e0; border-color: #f5c27a; color: #9a5b00; }
+.etat-fait .choix-etat { background: #ebf5ee; border-color: #c8e6d0; color: #1d6b34; }
+
+/* Fait : toute la ligne est rayée */
+.etat-fait .tache-texte, .etat-fait .tache-qui, .etat-fait .tache-date,
+.etat-fait .choix-etat, .etat-fait .badge-etat {
+  text-decoration: line-through;
+  color: var(--discret);
+  font-weight: 400;
+}
+
+.modifier-tache { justify-self: end; }
+.modifier-tache summary { list-style: none; font-size: 13px; padding: 0; }
+.modifier-tache summary::-webkit-details-marker { display: none; }
+.modifier-tache[open] { grid-column: 1 / -1; justify-self: stretch; }
+.modifier-tache[open] summary { margin-bottom: 8px; }
+.modifier-tache form { margin: 0 0 6px; }
+
+/* Ajouter ou modifier une tâche : les champs côte à côte quand il y a la place */
+.ajout-tache, .formulaire-tache { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ajout-tache { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ligne); }
+.ajout-tache input, .ajout-tache select, .formulaire-tache input, .formulaire-tache select {
+  padding: 7px 10px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;
+  min-width: 0;
+}
+.ajout-tache input[name="texte"], .formulaire-tache input[name="texte"] { flex: 1 1 100%; }
+/* La date garde une largeur fixe : le champ du navigateur s'étale sinon */
+.ajout-tache input[type="date"], .formulaire-tache input[type="date"] { flex: 0 0 auto; width: 150px; }
+
+/* Archives : repliées, on ouvre pour voir le projet */
+.titre-archives { margin: 28px 0 2px; }
+.titre-archives + .aide { margin-bottom: 12px; }
+.archive-repliee > summary { cursor: pointer; }
+.archive-repliee .carte-projet { border: 0; padding: 0; margin: 14px 0 0; }
+.projet-archive { opacity: .85; }
+
+/* La petite ligne vers la to-do du responsable, dans Administration */
+.lien-responsable { margin: 8px 0 0; font-size: 13px; }
+.lien-responsable a { color: var(--discret); }
+
+/* Mon compte : admin, responsable de… */
+.mes-roles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+
+@media (min-width: 640px) {
+  /* Ordinateur : la to-do en colonnes, avec leurs titres */
+  .tache { grid-template-columns: 90px minmax(0, 1fr) 150px 140px 70px; }
+  .taches-sans-qui .tache { grid-template-columns: 90px minmax(0, 1fr) 140px 70px; }
+  .tache-texte { grid-column: auto; font-weight: 400; order: 0; }
+  .tache-qui, .tache-date { color: var(--encre); font-size: 15px; }
+  .tache-qui::before, .tache-date::before { content: none; }
+  .tache-date.en-retard { color: #a61e1e; }
+  .tete-taches { display: grid; padding-top: 0; border-top: 0; font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .05em; color: var(--discret); }
+  .modifier-tache[open] { grid-column: 1 / -1; }
+  .ajout-tache input[name="texte"], .formulaire-tache input[name="texte"] { flex: 1 1 200px; }
+}
+
+/* Administration › Projets : blocs compacts, une ligne pour le service et
+   son responsable, une ligne pour ajouter une tâche (demande de Shirel) */
+.carte-service { padding: 12px 16px; margin-bottom: 10px; }
+.tete-service-taches { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 6px; }
+.tete-service-taches h2 { margin: 0; font-size: 15px; }
+.tete-service-taches .discret { font-size: 14px; }
+.carte-service .tache { padding: 6px 0; }
+.carte-service .tete-taches { display: none; }
+.ajout-tache-service { flex-wrap: nowrap; margin-top: 6px; padding-top: 8px; }
+.carte-service .tete-service-taches + .ajout-tache-service { margin-top: 0; padding-top: 0; border-top: 0; }
+.ajout-tache-service input { padding: 5px 8px; }
+.ajout-tache-service input[name="texte"] { flex: 1 1 auto; }
+
+/* ---------------------------------------------------------------------
+   ENFANTS : liste, fiche, appel
+   --------------------------------------------------------------------- */
+.liste-enfants li { align-items: flex-start; }
+.fiche-enfant { flex: 1; min-width: 0; }
+.fiche-enfant strong { margin-right: 6px; }
+.fiche-enfant p { margin: 4px 0 0; font-size: 14px; }
+.parents { color: var(--discret); overflow-wrap: anywhere; }
+.parents a { color: var(--encre); font-weight: 400; }
+.a-savoir { color: #a61e1e; font-weight: 600; }
+.a-savoir::before { content: "⚠ "; }
+.champ-date-accord input { max-width: 220px; }
+
+.choix-jour-appel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.choix-jour-appel label { font-weight: 600; font-size: 15px; }
+.choix-jour-appel input { padding: 6px 10px; border: 1px solid #cfc9c3; border-radius: var(--rayon); font: inherit; font-size: 16px; background: #fff; }
+.etat-appel { margin: -4px 0 14px; font-size: 14px; }
+.pilules-appel .pilule { font-size: 16px; padding: 8px 14px; }
+.compteur-appel { margin: 12px 0; font-size: 14px; }
+/* Un titre de carte dans un formulaire : l'écart du formulaire suffit */
+.carte.formulaire > h2 { margin-bottom: -6px; }
+
+/* ---------------------------------------------------------------------
+   MENU « ⋮ » : les actions d'une ligne ou d'un bloc (Fichiers, Projets, Modules)
+   --------------------------------------------------------------------- */
+.menu-points { position: relative; flex-shrink: 0; }
+.menu-points > summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--rayon);
+  color: var(--discret);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.menu-points > summary::-webkit-details-marker { display: none; }
+.menu-points > summary:hover, .menu-points[open] > summary { background: var(--survol); color: var(--encre); }
+
+.menu-deroulant {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  width: 260px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  box-shadow: 0 8px 24px rgba(31, 26, 23, .12);
+}
+.menu-deroulant summary, .menu-deroulant .entree, .menu-deroulant .entree-danger {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+}
+.menu-deroulant summary::-webkit-details-marker { display: none; }
+.menu-deroulant summary:hover, .menu-deroulant .entree:hover, .menu-deroulant .entree-danger:hover, .menu-deroulant details[open] > summary { background: var(--survol); }
+.menu-deroulant .entree-danger { color: #a61e1e; }
+.menu-deroulant form { margin: 0; }
+.menu-deroulant details form { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 10px; }
+.menu-deroulant details .aide { padding: 4px 10px 10px; font-size: 13px; }
+.menu-deroulant input, .menu-deroulant select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cfc9c3;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;
+}
+.menu-deroulant details .bouton { align-self: flex-start; }
+/* Un lien dans le menu ⋮ : même allure qu'une entrée, sans soulignement */
+.menu-deroulant a.entree { text-decoration: none; font-weight: 400; }
+/* Le menu d'un bloc projet reste à côté du titre */
+.tete-projet { flex-wrap: nowrap; }
+
+/* ---------------------------------------------------------------------
+   DOCUMENTS TYPES : modèles et formulaire « Remplir »
+   --------------------------------------------------------------------- */
+.apercu-modele { margin: 4px 0 12px; color: var(--discret); font-size: 15px; }
+.aide-modele { padding: 12px 14px; border-radius: var(--rayon); background: var(--survol); font-size: 14px; }
+.aide-modele p { margin: 0 0 8px; }
+.aide-modele p:last-child { margin-bottom: 0; }
+.aide-modele code, .liste-trous code { font-size: 13px; background: #fff; padding: 1px 5px; border-radius: 4px; }
+.liste-trous { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 2px; }
+.champs-document { display: grid; gap: 12px; }
+@media (min-width: 640px) { .champs-document { grid-template-columns: 1fr 1fr; } }
+.groupe-document { margin: 0 0 14px; padding: 0; border: 0; }
+.groupe-document legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+
+/* « Mot de passe oublié ? » sous le champ, à droite */
+.lien-oubli { justify-self: end; font-size: 14px; color: var(--discret); }
+/* Page /emails : l'aperçu d'un email enregistré */
+.apercu-email { width: 100%; height: 520px; border: 1px solid var(--ligne); border-radius: var(--rayon); background: #fff; }
+.texte-email { white-space: pre-wrap; font-size: 14px; background: var(--survol); padding: 12px; border-radius: var(--rayon); }
+/* Publications : la case « Envoyer aux abonnés » */
+.case-newsletter { margin: 12px 0 0; }
+.case-newsletter .case { font-size: 15px; }
+
+.bandeau-maquette { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -8px 0 18px; padding: 10px 12px; background: #fff7cc; border: 1px dashed #d9b400; border-radius: 6px; font-size: 14px; }
+.bandeau-maquette button { padding: 5px 10px; border: 1px solid #d9b400; border-radius: 4px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.bandeau-maquette button.actif { background: #1f1a17; color: #fff; border-color: #1f1a17; }
+.message-attente { background: #fff4e0; color: #9a5b00; border: 1px solid #f5d9a8; }
+.barre-repertoire { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.recherche { flex: 1 1 320px; padding: 10px 12px; border: 1px solid #cfc9c3; border-radius: 6px; font: inherit; font-size: 16px; }
+.filtre-tags { position: relative; } .filtre-tags summary { list-style: none; } .filtre-tags .menu-deroulant { left: 0; right: auto; padding: 10px; display: grid; gap: 6px; }
+.liste-chants li { align-items: flex-start; flex-wrap: wrap; }
+.infos-chant a { color: var(--encre); font-weight: 600; cursor: pointer; }
+.tags { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+.badge-version { background: #fde9dc; color: #a34a12; }
+.extrait { margin-top: 6px; font-size: 14px; color: var(--discret); } .extrait mark { background: #fff1dc; }
+.actions-chant { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.ton { display: inline-block; min-width: 34px; padding: 2px 8px; border: 1.5px solid var(--orange); border-radius: 4px; color: #a34a12; font-weight: 600; font-size: 13px; text-align: center; }
+.ton small { font-weight: 400; color: var(--discret); }
+.transpo { position: relative; } .transpo summary { list-style: none; }
+.titre-chant { font-size: 1.4rem; margin: 0; }
+.versions a { cursor: pointer; }
+.tete-carte { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; } .tete-carte h3 { margin: 0; }
+.partition { font-size: 17px; line-height: 1.3; }
+.section-chant { margin: 14px 0 6px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--discret); }
+.section-chant:first-child { margin-top: 0; }
+.ligne { display: flex; flex-wrap: wrap; margin-bottom: 4px; }
+.mot { display: inline-flex; flex-direction: column; white-space: pre; }
+.mot b { min-height: 1.2em; color: #a34a12; font-size: 15px; }
+.deux-cartes { display: grid; gap: 16px; } @media (min-width: 800px) { .deux-cartes { grid-template-columns: 1fr 1fr; } }
+.ligne-transpo { display: flex; gap: 8px; align-items: center; } .ligne-transpo select { padding: 7px 10px; border: 1px solid #cfc9c3; border-radius: 6px; font: inherit; font-size: 16px; }
+.pastille-ton { display: inline-block; padding: 3px 10px; margin-right: 4px; border-radius: 999px; background: var(--survol); font-size: 14px; }
+.programme { margin: 0; padding-left: 1.4em; } .programme li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--ligne); } .programme li:first-child { border-top: 0; }
+.programme a { color: var(--encre); font-weight: 600; cursor: pointer; }
+.optionnels { opacity: .85; }
+.table-stats { width: 100%; border-collapse: collapse; font-size: 15px; } .table-stats th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--discret); padding: 6px 8px; border-bottom: 1px solid var(--ligne); }
+.table-stats td { padding: 10px 8px; border-bottom: 1px solid var(--ligne); } .table-stats a { color: var(--encre); font-weight: 600; } .jamais td { color: var(--discret); }
+</style>
+<link rel="icon" type="image/png" href="file:///Applications/MAMP/htdocs/eglisedereveil/public/assets/img/flamme.png">
+</head>
+<body class="ekklesia">
+
+<header class="entete">
+  <a class="marque" href="/tableau-de-bord">
+    <img src="file:///Applications/MAMP/htdocs/eglisedereveil/public/assets/img/flamme.png" alt="">
+    <span>Ekklesia</span>
+  </a>
+      <a class="pastille" href="/mon-compte" title="Mon compte">RM</a>
+  </header>
+
+<div class="cadre">
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <div class="menu-tete">
+      <strong>Modules</strong>
+      <button type="button" class="menu-fermer" data-fermer-menu aria-label="Fermer"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+
+    <ul class="menu-communs">
+      <li><a href="/tableau-de-bord"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><span>Tableau de bord</span></a></li><li><a href="/calendrier"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendrier</span></a></li><li><a href="/fichiers"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Fichiers</span></a></li>    </ul>
+
+          <p class="menu-section">Mes modules</p>
+      <ul><li><a href="/m/louange" class="actif" aria-current="page"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg><span>Louange</span></a></li></ul>
+    
+    
+          <p class="menu-section">Gestion</p>
+      <ul><li><a href="/m/administration"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Administration</span></a></li></ul>
+    
+    <div class="menu-compte">
+      <ul>
+        <li><a href="/mon-compte"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><span>Mon compte</span></a></li>                <li><a href="/"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Site de l'église</span></a></li>
+        <li>
+          <form method="post" action="/deconnexion">
+            <input type="hidden" name="jeton_csrf" value="2cd3de7fa99d975673acd691251285582fb007298b4b55851a3298ee32e0c210">            <button class="menu-deconnexion"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg><span>Se déconnecter</span></button>
+          </form>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="contenu">
+<div class="bandeau-maquette">
+  <strong>Maquette</strong> — rien n'est encore codé. Clique sur les écrans :
+  <button data-ecran="repertoire" class="actif">1. Répertoire</button>
+  <button data-ecran="chant">2. Fiche d'un chant</button>
+  <button data-ecran="culte">3. Chants d'un culte</button>
+  <button data-ecran="stats">4. Statistiques</button>
+</div>
+
+<div class="module-tete">
+  <h1>Louange</h1>
+  <nav class="onglets">
+    <a>Membres</a><a data-onglet="planning">Planning</a><a data-onglet="chants" class="actif">Chants</a><a>Fichiers</a><a>Projets</a>
+  </nav>
+</div>
+
+<!-- ===================== 1. RÉPERTOIRE ===================== -->
+<section class="ecran" id="repertoire">
+  <nav class="sous-onglets"><a class="actif">Répertoire</a><a>À vérifier (3)</a><a data-aller="stats">Statistiques</a></nav>
+
+  <p class="message message-attente">3 chants ajoutés attendent d'être vérifiés par un responsable. <a href="#">Vérifier maintenant →</a></p>
+
+  <div class="barre-repertoire">
+    <input class="recherche" value="" placeholder="Rechercher un titre, un auteur, des paroles…  (les fautes sont tolérées)">
+    <details class="filtre-tags"><summary class="bouton bouton-secondaire bouton-petit">Filtres</summary>
+      <div class="menu-deroulant" style="width:220px">
+        <label class="case"><input type="checkbox"> Adoration</label>
+        <label class="case"><input type="checkbox" checked> Louange rapide</label>
+        <label class="case"><input type="checkbox"> Noël</label>
+        <label class="case"><input type="checkbox"> Sainte-Cène</label>
+      </div>
+    </details>
+    <a class="bouton bouton-petit">+ Ajouter un chant</a>
+  </div>
+  <p class="aide">392 chants · Exemple : taper « yesh » trouve « Yeshua », « éternel mon dieu » trouve « L'Éternel est mon Dieu ».</p>
+
+  <section class="carte">
+    <ul class="liste liste-chants">
+      <li>
+        <div class="infos-chant">
+          <a data-aller="chant">Ta fidélité</a> <span class="discret">· Exo</span>
+          <div class="tags"><span class="badge">Adoration</span></div>
+        </div>
+        <div class="actions-chant">
+          <span class="ton">Ré</span>
+          <a class="bouton-lien">Partition</a>
+          <details class="transpo"><summary class="bouton-lien">Transposer</summary><div class="menu-deroulant" style="width:160px"><a class="entree">Do</a><a class="entree">Mi</a><a class="entree">Fa</a></div></details>
+          <a class="bouton-lien">▶ Audio</a>
+        </div>
+      </li>
+      <li>
+        <div class="infos-chant">
+          <a>Yeshua</a> <span class="discret">· Jesus Image</span>
+          <div class="tags"><span class="badge">Louange rapide</span> <span class="badge badge-version">2 versions</span></div>
+        </div>
+        <div class="actions-chant"><span class="ton">Mi</span><a class="bouton-lien">Partition</a><a class="bouton-lien">Transposer</a><a class="bouton-lien">▶ Audio</a><a class="bouton-lien">PDF piano</a></div>
+      </li>
+      <li>
+        <div class="infos-chant">
+          <a>L'Éternel est mon berger</a> <span class="discret">· Psaume 23</span>
+          <div class="tags"><span class="badge">Adoration</span> <span class="badge">Sainte-Cène</span></div>
+          <div class="extrait">« … <mark>l'Éternel</mark> est <mark>mon</mark> berger, je ne manquerai de rien … »</div>
+        </div>
+        <div class="actions-chant"><span class="ton">Sol</span><a class="bouton-lien">Partition</a><a class="bouton-lien">Transposer</a></div>
+      </li>
+      <li>
+        <div class="infos-chant">
+          <a>Douce nuit</a> <span class="discret">· Traditionnel</span>
+          <div class="tags"><span class="badge">Noël</span> <span class="badge badge-version">Medley + Il est né le divin enfant</span></div>
+        </div>
+        <div class="actions-chant"><span class="ton">Do</span><a class="bouton-lien">Partition</a><a class="bouton-lien">Transposer</a></div>
+      </li>
+    </ul>
+  </section>
+</section>
+
+<!-- ===================== 2. FICHE D'UN CHANT ===================== -->
+<section class="ecran" id="chant" hidden>
+  <p class="fil-dossiers"><a data-aller="repertoire">Chants</a> › Ta fidélité</p>
+  <div class="tete-projet">
+    <div>
+      <h2 class="titre-chant">Ta fidélité</h2>
+      <p class="discret">Exo · <span class="badge">Adoration</span> · joué 14 fois, la dernière le dimanche 8 novembre</p>
+    </div>
+    <details class="menu-points"><summary>⋮</summary><div class="menu-deroulant">
+      <a class="entree">Modifier le chant</a><a class="entree">+ Nouvelle version</a><a class="entree">Faire un medley</a><a class="entree">Ranger comme version d'un autre chant</a><button class="entree-danger">Supprimer</button>
+    </div></details>
+  </div>
+
+  <nav class="sous-onglets versions"><a class="actif">Classique</a><a>Acoustique</a><a>Medley + Que ma bouche chante ta louange</a></nav>
+
+  <section class="carte">
+    <div class="tete-carte"><h3>Paroles et accords</h3><span><a class="bouton bouton-petit bouton-secondaire">PDF paroles</a> <a class="bouton bouton-petit bouton-secondaire">PDF paroles + accords</a></span></div>
+    <div class="partition">
+      <div class="section-chant">Couplet 1</div>
+      <div class="ligne"><span class="mot"><b>D</b>Ta fidé</span><span class="mot"><b></b>lité est </span><span class="mot"><b>G</b>grande,</span></div>
+      <div class="ligne"><span class="mot"><b>A</b>Ta fidé</span><span class="mot"><b></b>lité </span><span class="mot"><b>D</b>in</span><span class="mot"><b></b>comparable</span></div>
+      <div class="ligne"><span class="mot"><b>Bm</b>Nul n'est </span><span class="mot"><b>G</b>comme toi, </span><span class="mot"><b>A</b>bon Père</span></div>
+      <div class="section-chant">Refrain</div>
+      <div class="ligne"><span class="mot"><b>D</b>Tu es </span><span class="mot"><b>G</b>fidèle, </span><span class="mot"><b>A</b>Seigneur</span></div>
+      <div class="ligne"><span class="mot"><b>Bm</b>Ta fidé</span><span class="mot"><b></b>lité </span><span class="mot"><b>G</b>dure à ja</span><span class="mot"><b>A</b>mais</span></div>
+    </div>
+  </section>
+
+  <div class="deux-cartes">
+    <section class="carte">
+      <h3>Transposer</h3>
+      <p class="aide">Tonalité d'origine : <strong>Ré</strong></p>
+      <div class="ligne-transpo"><select><option>Do</option><option>Do#</option><option selected>Mi</option><option>Fa</option><option>Sol</option></select><a class="bouton bouton-petit">Voir en Mi</a></div>
+      <p class="aide" style="margin-top:12px">Tonalités déjà jouées :</p>
+      <p><span class="pastille-ton">Mi ✕</span> <span class="pastille-ton">Do ✕</span></p>
+    </section>
+    <section class="carte">
+      <h3>Pièces jointes <span class="discret">(version Classique)</span></h3>
+      <ul class="liste">
+        <li><span>▶ Enregistrement répétition.m4a</span><span class="bouton-lien">⋮</span></li>
+        <li><span>📄 Partition piano.pdf</span><span class="bouton-lien">⋮</span></li>
+        <li><span>🔗 Vidéo YouTube (original)</span><span class="bouton-lien">⋮</span></li>
+      </ul>
+      <p class="aide"><a>+ Ajouter un fichier ou un lien</a></p>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== 3. CHANTS D'UN CULTE ===================== -->
+<section class="ecran" id="culte" hidden>
+  <nav class="sous-onglets"><a class="actif">Planning</a><a>Équipe</a><a>Postes</a></nav>
+  <p class="fil-dossiers"><a>Planning</a> › Dimanche 15 novembre</p>
+
+  <section class="carte">
+    <div class="tete-carte"><h3>Culte · dimanche 15 novembre</h3><span class="discret">8 h – 12 h 30</span></div>
+    <ul class="liste liste-postes">
+      <li><span class="nom-poste">Lead</span><span>Ruth Mbala</span></li>
+      <li><span class="nom-poste">Piano</span><span>Samuel Kouassi</span></li>
+      <li><span class="nom-poste">Chœur</span><span>Esther Diallo, Daniel Mercier</span></li>
+    </ul>
+    <p class="aide">(Le planning de l'équipe, comme aujourd'hui.)</p>
+  </section>
+
+  <section class="carte">
+    <div class="tete-carte"><h3>Programme des chants</h3>
+      <span><a class="bouton bouton-petit">Choisir les chants</a> <a class="bouton bouton-petit bouton-secondaire">PDF du culte</a></span></div>
+    <ol class="programme">
+      <li><div><a data-aller="chant">Ta fidélité</a> <span class="discret">· Classique</span></div><div class="actions-chant"><span class="ton">Mi <small>(transposé)</small></span><a class="bouton-lien">Partition</a><a class="bouton-lien">▶ Audio</a></div></li>
+      <li><div><a>Yeshua</a> <span class="discret">· Acoustique</span></div><div class="actions-chant"><span class="ton">Mi</span><a class="bouton-lien">Partition</a></div></li>
+      <li><div><a>L'Éternel est mon berger</a></div><div class="actions-chant"><span class="ton">Sol</span><a class="bouton-lien">Partition</a></div></li>
+      <li><div><a>Que ma bouche chante ta louange</a></div><div class="actions-chant"><span class="ton">Ré</span><a class="bouton-lien">Partition</a></div></li>
+    </ol>
+    <h4 class="sous-titre-carte">Chants optionnels</h4>
+    <ol class="programme optionnels">
+      <li><div><a>Douce nuit</a> <span class="discret">· Medley</span></div><div class="actions-chant"><span class="ton">Do</span><a class="bouton-lien">Partition</a></div></li>
+    </ol>
+    <p class="aide">PDF du culte : <a>programme seul</a> · <a>programme + optionnels</a></p>
+  </section>
+</section>
+
+<!-- ===================== 4. STATISTIQUES ===================== -->
+<section class="ecran" id="stats" hidden>
+  <nav class="sous-onglets"><a data-aller="repertoire">Répertoire</a><a>À vérifier (3)</a><a class="actif">Statistiques</a></nav>
+  <section class="carte">
+    <div class="tete-carte"><h3>Chants joués</h3>
+      <span>Trier par : <select><option>Les plus joués</option><option>Joués il y a le plus longtemps</option><option>Titre</option></select></span></div>
+    <table class="table-stats">
+      <thead><tr><th>Chant</th><th>Joué</th><th>Dernière fois</th><th>Première fois</th></tr></thead>
+      <tbody>
+        <tr><td><a>Ta fidélité</a></td><td>14 fois</td><td>8 nov. 2026</td><td>janv. 2024</td></tr>
+        <tr><td><a>Yeshua</a></td><td>11 fois</td><td>25 oct. 2026</td><td>mars 2024</td></tr>
+        <tr><td><a>L'Éternel est mon berger</a></td><td>9 fois</td><td>1 nov. 2026</td><td>févr. 2024</td></tr>
+        <tr><td><a>Douce nuit</a></td><td>2 fois</td><td>24 déc. 2025</td><td>déc. 2024</td></tr>
+        <tr class="jamais"><td><a>Mon Rédempteur est vivant</a></td><td>jamais</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+</main>
+</div>
+
+<nav class="barre-bas" aria-label="Navigation rapide">
+      <a href="/tableau-de-bord">
+      <svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><span>Tableau de bord</span>
+    </a>
+      <a href="/calendrier">
+      <svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendrier</span>
+    </a>
+      <a href="/fichiers">
+      <svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Fichiers</span>
+    </a>
+      <button type="button" data-ouvrir-menu aria-controls="menu" aria-expanded="false" class="actif">
+    <svg class="icone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Modules</span>
+  </button>
+</nav>
+
+<div class="voile" data-fermer-menu hidden></div>
+
+<script>// Changer d'écran dans la maquette
+function montrer(id) {
+  document.querySelectorAll('.ecran').forEach(e => e.hidden = e.id !== id);
+  document.querySelectorAll('.bandeau-maquette button').forEach(b => b.classList.toggle('actif', b.dataset.ecran === id));
+  document.querySelectorAll('.onglets a').forEach(a => a.classList.toggle('actif', a.dataset.onglet === (id === 'culte' ? 'planning' : 'chants')));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-ecran]').forEach(b => b.addEventListener('click', () => montrer(b.dataset.ecran)));
+document.querySelectorAll('[data-aller]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); montrer(a.dataset.aller); }));
+</script></body>
+</html>
