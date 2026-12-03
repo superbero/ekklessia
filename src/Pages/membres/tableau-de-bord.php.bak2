@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+
+// Tableau de bord : la page d'accueil d'Ekklesia après connexion.
+// $membre est fourni par le gardien, qui a déjà vérifié les droits.
+//
+// Les raccourcis vers mes modules sont du noyau. Tout le reste (prochains
+// services, etc.) vient des briques par la prise « tableau_de_bord » :
+// cette page ne connaît aucune brique par son nom (voir src/Noyau/briques.php).
+//
+// « Mes services » : chaque tuile suit SA destination (destination_module()) :
+// un service qui vit aujourd'hui sur un autre site (Setly dans Louange) y
+// mène directement, en nouvel onglet. Le jour de la bascule, sans rien
+// changer ici, la même tuile pointera sur /m/louange (la brique Chants).
+// C'est cette convention qui fait d'Ekklesia un portail, pas un menu de plus.
+
+$mes_modules = array_filter(mes_modules($membre), fn($m) => $m['type'] !== 'administration');
+
+// Chaque tuile reçoit sa destination. On la calcule ici et pas dans le
+// template : le template n'a pas à connaître les fiches de brique.
+$mes_services = [];
+foreach ($mes_modules as $module) {
+    $mes_services[] = [
+        'nom'      => $module['nom'],
+        'type'     => $module['type'],
+        'slug'     => $module['slug'],
+        'role'     => $module['role'],
+        'destination' => destination_module($module),
+    ];
+}
+
+afficher_page('Tableau de bord', 'membres/tableau-de-bord', [
+    'membre'       => $membre,
+    'mes_services' => $mes_services,
+    'blocs'        => contributions('tableau_de_bord', $membre),
+]);

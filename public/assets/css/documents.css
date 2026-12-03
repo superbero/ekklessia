@@ -1,0 +1,136 @@
+/* =====================================================================
+   DOCUMENTS À IMPRIMER (brique Documents types)
+   Une feuille A4 par page. À l'écran : des feuilles blanches sur fond gris,
+   avec une barre « Imprimer ». À l'impression : seulement les feuilles.
+   ===================================================================== */
+
+/* Polices hébergées chez nous (RGPD), les mêmes que le site */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --encre: #1f1a17;
+  --discret: #6b635d;
+  --orange: #f39150;
+  --titres: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --texte: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 72px 16px 32px;
+  background: #e9e6e2;
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Barre du haut, seulement à l'écran */
+.barre-impression {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e3dfdb;
+  font-size: 15px;
+}
+.barre-impression a { color: var(--encre); }
+.barre-impression span { color: var(--discret); }
+.barre-impression button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--orange);
+  box-shadow: inset 0 0 0 1.5px var(--orange);
+  font: 500 15px var(--texte);
+  cursor: pointer;
+}
+
+/* Une feuille A4 (210 × 297 mm) */
+.feuille {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto 24px;
+  padding: 18mm 20mm;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+/* En-tête C : nom et ville à gauche, adresse et email à droite, trait noir */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--encre);
+}
+.nom-eglise { font-family: var(--titres); font-weight: 700; font-size: 17px; letter-spacing: .08em; }
+.ville-eglise { color: var(--discret); font-size: 13px; }
+.coordonnees { text-align: right; color: var(--discret); font-size: 12px; line-height: 1.45; }
+
+h1 {
+  margin: 14mm 0 8mm;
+  font-family: var(--titres);
+  font-size: 20px;
+  text-align: center;
+}
+
+.texte p { margin: 0 0 12px; }
+
+/* Un trou laissé vide : une ligne de pointillés à compléter au stylo */
+.a-completer {
+  display: inline-block;
+  min-width: 45mm;
+  border-bottom: 1px dotted var(--encre);
+  height: 1.1em;
+  vertical-align: baseline;
+}
+.a-completer.court { min-width: 28mm; }
+
+/* « Fait à …, le … » et le cadre de signature */
+.signature {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 16mm;
+  font-size: 14px;
+}
+.cadre-signature {
+  width: 65mm;
+  height: 30mm;
+  padding: 4px 8px;
+  border: 1px solid #b9b2ab;
+  color: var(--discret);
+  font-size: 12px;
+}
+
+/* À l'impression : seulement les feuilles, une par page */
+@page { size: A4; margin: 0; }
+@media print {
+  body { padding: 0; background: #fff; }
+  .barre-impression { display: none; }
+  .feuille { margin: 0; box-shadow: none; break-after: page; }
+  .feuille:last-of-type { break-after: auto; }
+}

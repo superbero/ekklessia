@@ -1,0 +1,24 @@
+# ============================================================
+# Envoie toutes les URL vers index.php (le gardien), sauf les
+# vrais fichiers qui existent (CSS, JS, images, diagnostic.php).
+# Ex : /m/media/planning n'existe pas en tant que fichier
+#      → Apache appelle index.php, qui lit l'URL et décide.
+# ============================================================
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+# Ne jamais afficher la liste des fichiers d'un dossier
+Options -Indexes
+
+# Compression (repris du .htaccess d'Infomaniak).
+# Le IfModule évite une erreur 500 là où le module de compression
+# n'existe pas (c'est le cas de MAMP sur le Mac).
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# SECTION BEGIN GIT PROTECTION
+RedirectMatch 404 /\.git
+# SECTION END GIT PROTECTION

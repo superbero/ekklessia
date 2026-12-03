@@ -1,0 +1,336 @@
+eglisedereveil-dev/
+├── _project_snapshot/ [excluded]
+├── config/
+│   ├── app.php (3.2 KB)
+│   ├── db.exemple.php (813 B)
+│   ├── db.php (763 B)
+│   ├── email.exemple.php (957 B)
+│   ├── email.php (957 B)
+│   └── versets.txt (41.7 KB)
+├── docker/
+│   └── nginx/
+│       └── default.conf (493 B)
+├── docs/
+│   ├── ancien-site/
+│   │   ├── index.html (11.6 KB)
+│   │   ├── script.js (1.8 KB)
+│   │   └── style.css (33.8 KB)
+│   ├── cadrage-initial.pdf [excluded: sensitive/non-source filename or extension]
+│   ├── maquette-setly.html (68.1 KB)
+│   └── plan-ekklesia.md (42.1 KB)
+├── migrations/
+│   ├── 001_noyau.sql (6.1 KB)
+│   ├── 002_tentatives_connexion.sql (1.0 KB)
+│   ├── 003_retirer_brique_demo.sql (384 B)
+│   ├── 004_parametres.sql (646 B)
+│   └── 005_mots_de_passe_oublies.sql (836 B)
+├── public/
+│   ├── assets/
+│   │   ├── css/
+│   │   │   ├── documents.css (3.4 KB)
+│   │   │   ├── ekklesia.css (47.6 KB)
+│   │   │   └── site.css (42.5 KB)
+│   │   ├── fonts/
+│   │   │   ├── montserrat.woff2 [excluded: sensitive/non-source filename or extension]
+│   │   │   └── source-sans-3.woff2 [excluded: sensitive/non-source filename or extension]
+│   │   ├── img/
+│   │   │   ├── flamme.png [excluded: sensitive/non-source filename or extension]
+│   │   │   └── logo-eglise.png [excluded: sensitive/non-source filename or extension]
+│   │   ├── js/
+│   │   │   ├── ekklesia.js (14.8 KB)
+│   │   │   └── site.js (2.0 KB)
+│   │   └── .DS_Store [excluded: binary file skipped]
+│   ├── .DS_Store [excluded: binary file skipped]
+│   ├── .htaccess (950 B)
+│   ├── .user.ini (305 B)
+│   ├── diagnostic.php (4.9 KB)
+│   └── index.php (540 B)
+├── src/
+│   ├── Briques/
+│   │   ├── calendrier/
+│   │   │   ├── migrations/
+│   │   │   │   ├── 001_calendrier.sql (1.5 KB)
+│   │   │   │   └── 002_evenements_habituels.sql (449 B)
+│   │   │   ├── pages/
+│   │   │   │   ├── agenda.php (865 B)
+│   │   │   │   ├── evenement.php (1.7 KB)
+│   │   │   │   └── index.php (2.8 KB)
+│   │   │   ├── templates/
+│   │   │   │   ├── element.php (1011 B)
+│   │   │   │   ├── evenement.php (3.7 KB)
+│   │   │   │   ├── index.php (6.8 KB)
+│   │   │   │   └── tableau-de-bord.php (658 B)
+│   │   │   ├── brique.php (1.6 KB)
+│   │   │   └── fonctions.php (15.5 KB)
+│   │   ├── comptes/
+│   │   │   ├── migrations/
+│   │   │   │   └── 001_cocher_dans_administration.sql (460 B)
+│   │   │   ├── pages/
+│   │   │   │   ├── demandes.php (2.6 KB)
+│   │   │   │   └── membres.php (1.4 KB)
+│   │   │   ├── templates/
+│   │   │   │   ├── bouton.php (776 B)
+│   │   │   │   ├── demandes.php (3.6 KB)
+│   │   │   │   ├── membres.php (1.7 KB)
+│   │   │   │   └── sous-onglets.php (687 B)
+│   │   │   ├── brique.php (1005 B)
+│   │   │   └── fonctions.php (3.1 KB)
+│   │   ├── documents-types/
+│   │   │   ├── migrations/
+│   │   │   │   └── 001_modeles.sql (1.1 KB)
+│   │   │   ├── pages/
+│   │   │   │   ├── imprimer.php (1.9 KB)
+│   │   │   │   ├── index.php (911 B)
+│   │   │   │   ├── modele.php (1.7 KB)
+│   │   │   │   └── remplir.php (1.2 KB)
+│   │   │   ├── templates/
+│   │   │   │   ├── impression.php (1.8 KB)
+│   │   │   │   ├── index.php (1.7 KB)
+│   │   │   │   ├── modele.php (2.3 KB)
+│   │   │   │   └── remplir.php (2.7 KB)
+│   │   │   ├── brique.php (1.4 KB)
+│   │   │   └── fonctions.php (9.4 KB)
+│   │   ├── enfants/
+│   │   │   ├── migrations/
+│   │   │   │   └── 001_enfants.sql (3.4 KB)
+│   │   │   ├── pages/
+│   │   │   │   ├── anniversaires.php (836 B)
+│   │   │   │   ├── appel.php (2.4 KB)
+│   │   │   │   ├── enfant.php (3.2 KB)
+│   │   │   │   ├── groupes.php (1.6 KB)
+│   │   │   │   └── index.php (540 B)
+│   │   │   ├── templates/
+│   │   │   │   ├── anniversaires.php (2.1 KB)
+│   │   │   │   ├── appel.php (3.4 KB)
+│   │   │   │   ├── enfant.php (4.5 KB)
+│   │   │   │   ├── groupes.php (3.1 KB)
+│   │   │   │   ├── index.php (2.0 KB)
+│   │   │   │   └── sous-onglets.php (685 B)
+│   │   │   ├── brique.php (2.2 KB)
+│   │   │   └── fonctions.php (22.9 KB)
+│   │   ├── fichiers/
+│   │   │   ├── migrations/
+│   │   │   │   ├── 001_fichiers.sql (2.4 KB)
+│   │   │   │   ├── 002_cocher_dans_administration.sql (475 B)
+│   │   │   │   ├── 003_cocher_dans_tous_les_modules.sql (358 B)
+│   │   │   │   └── 004_dossiers_automatiques.sql (744 B)
+│   │   │   ├── pages/
+│   │   │   │   ├── deposer.php (2.8 KB)
+│   │   │   │   ├── genere.php (1.3 KB)
+│   │   │   │   ├── index.php (2.8 KB)
+│   │   │   │   ├── ouvrir.php (2.2 KB)
+│   │   │   │   └── racine.php (547 B)
+│   │   │   ├── templates/
+│   │   │   │   ├── administration.php (3.4 KB)
+│   │   │   │   └── dossier.php (7.9 KB)
+│   │   │   ├── brique.php (2.0 KB)
+│   │   │   └── fonctions.php (26.9 KB)
+│   │   ├── membres/
+│   │   │   ├── migrations/
+│   │   │   │   ├── 001_roles.sql (1.3 KB)
+│   │   │   │   ├── 002_cocher_dans_administration.sql (573 B)
+│   │   │   │   └── 003_supprimer_roles.sql (550 B)
+│   │   │   ├── pages/
+│   │   │   │   └── index.php (2.0 KB)
+│   │   │   ├── templates/
+│   │   │   │   ├── administration.php (1.0 KB)
+│   │   │   │   └── index.php (3.2 KB)
+│   │   │   ├── brique.php (804 B)
+│   │   │   └── fonctions.php (2.8 KB)
+│   │   ├── modules/
+│   │   │   ├── migrations/
+│   │   │   │   └── 001_cocher_dans_administration.sql (432 B)
+│   │   │   ├── pages/
+│   │   │   │   ├── index.php (1.5 KB)
+│   │   │   │   └── modifier.php (3.0 KB)
+│   │   │   ├── templates/
+│   │   │   │   ├── index.php (3.8 KB)
+│   │   │   │   └── modifier.php (4.9 KB)
+│   │   │   ├── brique.php (742 B)
+│   │   │   └── fonctions.php (9.1 KB)
+│   │   ├── planning/
+│   │   │   ├── migrations/
+│   │   │   │   ├── 001_planning.sql (3.9 KB)
+│   │   │   │   ├── 002_indisponibilites.sql (666 B)
+│   │   │   │   ├── 003_competences.sql (922 B)
+│   │   │   │   ├── 004_types_de_culte.sql (885 B)
+│   │   │   │   └── 005_cocher_dans_administration.sql (539 B)
+│   │   │   ├── pages/
+│   │   │   │   ├── culte.php (3.9 KB)
+│   │   │   │   ├── equipe.php (1.2 KB)
+│   │   │   │   ├── index.php (3.3 KB)
+│   │   │   │   ├── indisponibilites.php (1.4 KB)
+│   │   │   │   └── postes.php (1.9 KB)
+│   │   │   ├── templates/
+│   │   │   │   ├── administration.php (1.7 KB)
+│   │   │   │   ├── bouton-refuser.php (1.1 KB)
+│   │   │   │   ├── culte.php (5.9 KB)
+│   │   │   │   ├── equipe.php (1.9 KB)
+│   │   │   │   ├── grille-culte.php (1.4 KB)
+│   │   │   │   ├── index.php (5.3 KB)
+│   │   │   │   ├── indisponibilites.php (2.9 KB)
+│   │   │   │   ├── postes.php (2.7 KB)
+│   │   │   │   ├── sous-onglets.php (552 B)
+│   │   │   │   └── tableau-de-bord.php (1.6 KB)
+│   │   │   ├── brique.php (2.8 KB)
+│   │   │   └── fonctions.php (41.9 KB)
+│   │   ├── projets/
+│   │   │   ├── migrations/
+│   │   │   │   ├── 001_projets.sql (2.2 KB)
+│   │   │   │   └── 002_cocher_dans_administration.sql (615 B)
+│   │   │   ├── pages/
+│   │   │   │   └── index.php (7.0 KB)
+│   │   │   ├── templates/
+│   │   │   │   ├── administration.php (1.7 KB)
+│   │   │   │   ├── choix-qui.php (513 B)
+│   │   │   │   ├── index.php (5.6 KB)
+│   │   │   │   ├── tableau-de-bord.php (893 B)
+│   │   │   │   └── taches.php (3.9 KB)
+│   │   │   ├── brique.php (1.6 KB)
+│   │   │   └── fonctions.php (14.9 KB)
+│   │   ├── publications/
+│   │   │   ├── migrations/
+│   │   │   │   ├── 001_publications.sql (2.0 KB)
+│   │   │   │   └── 002_newsletter.sql (2.0 KB)
+│   │   │   ├── pages/
+│   │   │   │   ├── article.php (3.2 KB)
+│   │   │   │   ├── blog-article.php (388 B)
+│   │   │   │   ├── blog-image.php (1.3 KB)
+│   │   │   │   ├── blog.php (447 B)
+│   │   │   │   ├── ecrire.php (2.9 KB)
+│   │   │   │   ├── image.php (1.1 KB)
+│   │   │   │   ├── index.php (806 B)
+│   │   │   │   ├── newsletter-confirmer.php (749 B)
+│   │   │   │   ├── newsletter-desinscrire.php (1.1 KB)
+│   │   │   │   └── newsletter.php (953 B)
+│   │   │   ├── templates/
+│   │   │   │   ├── article.php (3.9 KB)
+│   │   │   │   ├── blog-article.php (255 B)
+│   │   │   │   ├── blog.php (674 B)
+│   │   │   │   ├── contenu-article.php (662 B)
+│   │   │   │   ├── ecrire.php (3.3 KB)
+│   │   │   │   ├── email-confirmer.php (593 B)
+│   │   │   │   ├── email-nouvel-article.php (574 B)
+│   │   │   │   ├── index.php (3.2 KB)
+│   │   │   │   ├── newsletter-desinscrire.php (702 B)
+│   │   │   │   ├── newsletter-formulaire.php (944 B)
+│   │   │   │   ├── newsletter-message.php (224 B)
+│   │   │   │   ├── programmer.php (1.3 KB)
+│   │   │   │   └── tableau-de-bord.php (417 B)
+│   │   │   ├── brique.php (2.8 KB)
+│   │   │   └── fonctions.php (28.9 KB)
+│   │   ├── setly/
+│   │   │   ├── pages/
+│   │   │   │   └── index.php (245 B)
+│   │   │   └── brique.php (977 B)
+│   │   └── .DS_Store [excluded: binary file skipped]
+│   ├── Noyau/
+│   │   ├── base.php (1.8 KB)
+│   │   ├── briques.php (22.4 KB)
+│   │   ├── connexion.php (13.2 KB)
+│   │   ├── csrf.php (1.6 KB)
+│   │   ├── droits.php (3.1 KB)
+│   │   ├── emails.php (9.8 KB)
+│   │   ├── fonctions.php (13.1 KB)
+│   │   ├── formulaires.php (4.6 KB)
+│   │   ├── icones.php (2.3 KB)
+│   │   ├── membres.php (16.2 KB)
+│   │   ├── menu.php (5.7 KB)
+│   │   ├── menu.php.bak (5.6 KB)
+│   │   ├── migrations.php (6.2 KB)
+│   │   └── routeur.php (9.7 KB)
+│   ├── Pages/
+│   │   ├── admin/
+│   │   │   ├── emails.php (671 B)
+│   │   │   ├── migrations.php (1.3 KB)
+│   │   │   └── robot.php (554 B)
+│   │   ├── membres/
+│   │   │   ├── deconnexion.php (541 B)
+│   │   │   ├── mes-modules.php (1.8 KB)
+│   │   │   ├── mon-compte.php (4.8 KB)
+│   │   │   ├── tableau-de-bord.php (1.5 KB)
+│   │   │   ├── tableau-de-bord.php.bak (698 B)
+│   │   │   └── tableau-de-bord.php.bak2 (1.5 KB)
+│   │   ├── public/
+│   │   │   ├── accueil.php (1.4 KB)
+│   │   │   ├── confidentialite.php (328 B)
+│   │   │   ├── connexion.php (1.8 KB)
+│   │   │   ├── inscription.php (3.1 KB)
+│   │   │   ├── mentions-legales.php (332 B)
+│   │   │   ├── mot-de-passe-oublie.php (909 B)
+│   │   │   ├── nouveau-mot-de-passe.php (1.1 KB)
+│   │   │   ├── qui-sommes-nous.php (224 B)
+│   │   │   └── vie-de-l-eglise.php (222 B)
+│   │   ├── .DS_Store [excluded: binary file skipped]
+│   │   ├── preview.py (34.3 KB)
+│   │   └── routes.php (2.9 KB)
+│   ├── .DS_Store [excluded: binary file skipped]
+│   └── bootstrap.php (3.0 KB)
+├── stockage/
+│   ├── envois/
+│   ├── fichiers/
+│   ├── .DS_Store [excluded: binary file skipped]
+│   └── .gitkeep (0 B)
+├── taches/
+│   └── robot.php (723 B)
+├── templates/
+│   ├── admin/
+│   │   ├── emails.php (1.7 KB)
+│   │   ├── migrations.php (1.3 KB)
+│   │   └── robot.php (946 B)
+│   ├── emails/
+│   │   ├── bouton.php (361 B)
+│   │   ├── compte-valide.php (715 B)
+│   │   ├── mise-en-page.php (2.4 KB)
+│   │   └── mot-de-passe-oublie.php (698 B)
+│   ├── erreurs/
+│   │   ├── 403.php (110 B)
+│   │   └── 404.php (101 B)
+│   ├── membres/
+│   │   ├── en-attente.php (345 B)
+│   │   ├── mes-modules.php (2.8 KB)
+│   │   ├── module-vide.php (295 B)
+│   │   ├── mon-compte.php (5.1 KB)
+│   │   ├── onglets-compte.php (460 B)
+│   │   ├── tableau-de-bord.php (2.0 KB)
+│   │   └── tableau-de-bord.php.bak (982 B)
+│   ├── public/
+│   │   ├── sections/
+│   │   │   ├── activites.php (1.4 KB)
+│   │   │   ├── bapteme.php (816 B)
+│   │   │   ├── blog.php (1.0 KB)
+│   │   │   ├── dons.php (618 B)
+│   │   │   ├── enfants.php (1.2 KB)
+│   │   │   ├── equipe.php (646 B)
+│   │   │   ├── foi.php (4.2 KB)
+│   │   │   ├── horaires.php (932 B)
+│   │   │   ├── nous-trouver.php (1.2 KB)
+│   │   │   └── rendez-vous.php (2.4 KB)
+│   │   ├── accueil.php (1.7 KB)
+│   │   ├── confidentialite.php (2.9 KB)
+│   │   ├── connexion.php (1.0 KB)
+│   │   ├── inscription.php (3.7 KB)
+│   │   ├── legal.php (363 B)
+│   │   ├── mentions-legales.php (1.6 KB)
+│   │   ├── mot-de-passe-oublie.php (1.1 KB)
+│   │   ├── nouveau-mot-de-passe.php (1.5 KB)
+│   │   ├── qui-sommes-nous.php (681 B)
+│   │   └── vie-de-l-eglise.php (577 B)
+│   ├── .DS_Store [excluded: binary file skipped]
+│   ├── fleches-formulaire.php (954 B)
+│   ├── fleches.php (529 B)
+│   ├── layout.php (5.4 KB)
+│   ├── page-publique.php (4.3 KB)
+│   └── page-seule.php (1.2 KB)
+├── .DS_Store [excluded: binary file skipped]
+├── .gitignore (1.3 KB)
+├── CLAUDE.md (29.6 KB)
+├── db.sh (1.1 KB)
+├── docker-compose.yaml (767 B)
+├── Dockerfile (539 B)
+├── maj-setly-local.php (3.2 KB)
+└── README.md (5.4 KB)
+
+Included files: 245
+Included source size: 1.0 MB
+Excluded entries are listed for visibility; their contents are not included.

@@ -1,0 +1,2663 @@
+{
+  "project_root": "/Users/michaelbinko/Projects/eglisedereveil-dev",
+  "generated_at": "2026-11-30T10:29:34+01:00",
+  "script_version": "1.0",
+  "limits": {
+    "max_file_mb": 1.0,
+    "max_total_mb": 50.0
+  },
+  "summary": {
+    "included_files": 245,
+    "included_source_bytes": 1052247,
+    "included_source_human": "1.0 MB",
+    "possible_secret_redactions": 0,
+    "skipped_counts": {
+      "snapshot output directory": 1,
+      "binary file skipped": 8,
+      "sensitive/non-source filename or extension": 5
+    }
+  },
+  "entries": [
+    {
+      "path": ".DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": ".gitignore",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1354,
+      "size_human": "1.3 KB",
+      "sha256": "76164fb4c1510096d3ddfc8d537cb92a5dab94e6962a28bc5be970489eaecbdf",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "_project_snapshot",
+      "type": "directory",
+      "status": "excluded: snapshot output directory"
+    },
+    {
+      "path": "CLAUDE.md",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 30296,
+      "size_human": "29.6 KB",
+      "sha256": "2479cec12165485a720669bcd565d65964feb23afb724c8f88a0d0f4dd542dfa",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "config",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "config/app.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3227,
+      "size_human": "3.2 KB",
+      "sha256": "bc533fde6d2f09f141dd7ce6d273edaf9999669c3dc8ddd1f50ba5b495ff3a93",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "config/db.exemple.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 813,
+      "size_human": "813 B",
+      "sha256": "8ce67f39528e84f810048991c0fff47ec23a61f755a2e12a1cdb83500b919b07",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "config/db.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 763,
+      "size_human": "763 B",
+      "sha256": "bbd072a669906edf19656f1a0f265717cd0e548c362f3e503f3b20c2ab4d1891",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "config/email.exemple.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 957,
+      "size_human": "957 B",
+      "sha256": "c843c8c3b2b5960df4b8dbb6da8590bad159a7fd02efd75eeaf9c2c92bc13707",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "config/email.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 957,
+      "size_human": "957 B",
+      "sha256": "c843c8c3b2b5960df4b8dbb6da8590bad159a7fd02efd75eeaf9c2c92bc13707",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "config/versets.txt",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 42677,
+      "size_human": "41.7 KB",
+      "sha256": "de11c9307a81708dba816f626e1e0ef53ea9ced10f3821b133f250f435423aa2",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "db.sh",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1077,
+      "size_human": "1.1 KB",
+      "sha256": "29c658848e9da06716b2359fab54086bbda28464959e84dec22ad2f4b891bec2",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "docker",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "docker-compose.yaml",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 767,
+      "size_human": "767 B",
+      "sha256": "56b2f517c891418d215be6f5d0a5f444e58ab856f03b691f0f6020c2d9ee1f8b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "docker/nginx",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "docker/nginx/default.conf",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 493,
+      "size_human": "493 B",
+      "sha256": "d058663f9779170214006c2e45abb5d6fe69d855ea533a7be246a107fb3b9653",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "Dockerfile",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 539,
+      "size_human": "539 B",
+      "sha256": "82668d5ca3e944e40f80946ec7efba096440ea471687eb0c4faefe4ebc0f2b85",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "docs",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "docs/ancien-site",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "docs/ancien-site/index.html",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 11920,
+      "size_human": "11.6 KB",
+      "sha256": "c29e9ab3863c2104ba1156d2fa8974416fd9e4d34dbdbeaf33e1dbd269ccd1bc",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "docs/ancien-site/script.js",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1842,
+      "size_human": "1.8 KB",
+      "sha256": "1ca66a57b0f3fabd97f801b43dc0073e3c99e1fe6088e00638052b8b287220d0",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "docs/ancien-site/style.css",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 34622,
+      "size_human": "33.8 KB",
+      "sha256": "f4d8e5027a51d5ea7700096070cc7b1d02edefa9d59ad30c34a9a1e3f9c4341a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "docs/cadrage-initial.pdf",
+      "type": "file",
+      "status": "excluded: sensitive/non-source filename or extension"
+    },
+    {
+      "path": "docs/maquette-setly.html",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 69692,
+      "size_human": "68.1 KB",
+      "sha256": "be99fe7962d74b6387d6ae37de6387596bf074ff405e84f2f477f7eb2c432ad5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "docs/plan-ekklesia.md",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 43075,
+      "size_human": "42.1 KB",
+      "sha256": "cd7163082b34ed39bbd13bbe1e543bac115ae1779d324d830d37948566f792b5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "maj-setly-local.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3235,
+      "size_human": "3.2 KB",
+      "sha256": "de6c7988ddb573b0f0fc31f17b14871c48fda789fe3869cd794054f13e3691a7",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "migrations/001_noyau.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 6253,
+      "size_human": "6.1 KB",
+      "sha256": "d26321f90ac1faa291df094340b6bdfcf40051bfd7639f58f57f0fe2496c3f1b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "migrations/002_tentatives_connexion.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1033,
+      "size_human": "1.0 KB",
+      "sha256": "9470300cb9a37739cce4d41286175cb48ffa651cbac38eef53f378750c021dff",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "migrations/003_retirer_brique_demo.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 384,
+      "size_human": "384 B",
+      "sha256": "7b623c51b096e38cb08f9ccd80e887f31e8a1e6f6013431fffbb51320cce289b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "migrations/004_parametres.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 646,
+      "size_human": "646 B",
+      "sha256": "e911a706eb8a6bd82a1d80d0a25da201411d2364d6b25dbbecb6dd3ceba6c40f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "migrations/005_mots_de_passe_oublies.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 836,
+      "size_human": "836 B",
+      "sha256": "e4355950cefe88ee3de763a100e55fa905e50badd56bcf5d1f1f00a9b1ef691f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "public/.DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": "public/.htaccess",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 950,
+      "size_human": "950 B",
+      "sha256": "55cc904cf0cc0a5a83d62fb383f4bbc57854b012fa251b0b3cc4bfb9fc10154c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/.user.ini",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 305,
+      "size_human": "305 B",
+      "sha256": "5ed8ef4981fc4a12526cf63c77792701b96a6bd72245b7124be89c6d30ba3ffd",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/assets",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "public/assets/.DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": "public/assets/css",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "public/assets/css/documents.css",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3518,
+      "size_human": "3.4 KB",
+      "sha256": "992672f06900437fbc0078e79bccad63de837113e5c0f14f134042f7d88df01a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/assets/css/ekklesia.css",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 48714,
+      "size_human": "47.6 KB",
+      "sha256": "68567bc5fb320389a6ee67bd8fa23521e6e3bf909ad99fe3e85fa36b69681535",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/assets/css/site.css",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 43541,
+      "size_human": "42.5 KB",
+      "sha256": "52bd287afd586d4bd41f2f0dca5cc6ae66a294e4d25560888bba78118c031bff",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/assets/fonts",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "public/assets/fonts/montserrat.woff2",
+      "type": "file",
+      "status": "excluded: sensitive/non-source filename or extension"
+    },
+    {
+      "path": "public/assets/fonts/source-sans-3.woff2",
+      "type": "file",
+      "status": "excluded: sensitive/non-source filename or extension"
+    },
+    {
+      "path": "public/assets/img",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "public/assets/img/flamme.png",
+      "type": "file",
+      "status": "excluded: sensitive/non-source filename or extension"
+    },
+    {
+      "path": "public/assets/img/logo-eglise.png",
+      "type": "file",
+      "status": "excluded: sensitive/non-source filename or extension"
+    },
+    {
+      "path": "public/assets/js",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "public/assets/js/ekklesia.js",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 15141,
+      "size_human": "14.8 KB",
+      "sha256": "81acb68eeac8871510b03f2b2a811fdf15c6e33bdf350cc6968fcaec8cffbd4d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/assets/js/site.js",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2009,
+      "size_human": "2.0 KB",
+      "sha256": "5ffe40a36458cbf3e8635b292b67a389883f3912d913b7f46d86812a156a8bb9",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/diagnostic.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 4984,
+      "size_human": "4.9 KB",
+      "sha256": "1410f89ca34d8d7d14912bb31e34e115b2c710a64ff3e0ab764a7c4917a6f448",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "public/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 540,
+      "size_human": "540 B",
+      "sha256": "c2283f666a5253063e35c86ffd0abdfb197164f31a31d46ffa7d471acdcd8f33",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5560,
+      "size_human": "5.4 KB",
+      "sha256": "9a34a6f10e08f82abdb9039a70864b641be0aa957bc3567c3ce030ad7d9c1a4f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/.DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": "src/bootstrap.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3109,
+      "size_human": "3.0 KB",
+      "sha256": "09231ebb0f1cbd9e043170318205b68a75219bad7b3c59db884d217eac0fa12a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/.DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": "src/Briques/calendrier",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/calendrier/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1629,
+      "size_human": "1.6 KB",
+      "sha256": "d737f4949b5cdb84a891d57a977ef2584ff9a1d4ccc28aebdaafd906c859b28f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 15884,
+      "size_human": "15.5 KB",
+      "sha256": "1e21634c59dc65a8428b4b63ceda494f8c6a7318d9a0e9c20f33c10bda2905c5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/calendrier/migrations/001_calendrier.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1582,
+      "size_human": "1.5 KB",
+      "sha256": "2ce9744420e641dca6bcdac4b775c215c58a0f2ffeb6386b743f093913def23f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/migrations/002_evenements_habituels.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 449,
+      "size_human": "449 B",
+      "sha256": "8fca511bd9230cd3e05e1541001532f201614631060d3389f9e4b0b048f1f5ef",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/calendrier/pages/agenda.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 865,
+      "size_human": "865 B",
+      "sha256": "8f7afb112b6459fd2c36edbe59f609a85994910290efa7377a4505fd83412a90",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/pages/evenement.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1748,
+      "size_human": "1.7 KB",
+      "sha256": "acaf2e71de61f4eeb83ff816eeca72141b027f47d8b7a6b709a108fc84264a09",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2871,
+      "size_human": "2.8 KB",
+      "sha256": "a252534105a3f9a3e73a2f7a34fe67a90e9961141538384e1582b68a8df3b707",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/calendrier/templates/element.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1011,
+      "size_human": "1011 B",
+      "sha256": "6e3de3f023358995a6ea8be52f4d40b9f2d72d9f1488d970a5a3ed5a1dfc6389",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/templates/evenement.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3756,
+      "size_human": "3.7 KB",
+      "sha256": "292cca9aad878e5601f4bdec92f04337557368e8ed5a01d039f23183bb7f9d0a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 6937,
+      "size_human": "6.8 KB",
+      "sha256": "d6b5296cdcbe059ac0451e4b93aedd022e6f17e6cca5aa73c14d2a56d5eb087d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/calendrier/templates/tableau-de-bord.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 658,
+      "size_human": "658 B",
+      "sha256": "c721cb1e4ace3f8b49bc72120f56db71558742e084d4be194d9d898c677eb994",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/comptes/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1005,
+      "size_human": "1005 B",
+      "sha256": "5f2ed9475df959905d887491488d4d9cf3a167e27b6d2e2be37556cc715a653c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3174,
+      "size_human": "3.1 KB",
+      "sha256": "389150ca6e454c14edf618202160560fc0b1fff64b59efb8972912ba5806b165",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/comptes/migrations/001_cocher_dans_administration.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 460,
+      "size_human": "460 B",
+      "sha256": "c57391d5752bd54b57aead16dbe6352f6434eb6f6ea63fdae993873da07cd79f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/comptes/pages/demandes.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2643,
+      "size_human": "2.6 KB",
+      "sha256": "bab9f450325572eff77699e72659bbe3a7c850c2f726e9ffa23c89b93f25f147",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/pages/membres.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1454,
+      "size_human": "1.4 KB",
+      "sha256": "0e66aaa1ae8f86831cfb82fe8259898ed3905bea30866473dead908f5e8814c9",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/comptes/templates/bouton.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 776,
+      "size_human": "776 B",
+      "sha256": "2f9f2d209a3f9e9dc56993a6a5ee49733afdfd4c3132bce9db4ceb1a668dde19",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/templates/demandes.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3705,
+      "size_human": "3.6 KB",
+      "sha256": "f09686e7a306213564c11f957ab64f5882cc538f1b22ce91832cb62493eba85f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/templates/membres.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1754,
+      "size_human": "1.7 KB",
+      "sha256": "c0282f9c0413fdc2073012422615df3d510abfe407319d3be439855c4ab97c7a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/comptes/templates/sous-onglets.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 687,
+      "size_human": "687 B",
+      "sha256": "164509bc754bf2c378ee99745e9583f5063708ab68e2b5cd1ebceab867664fcb",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/documents-types/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1482,
+      "size_human": "1.4 KB",
+      "sha256": "e5aa6a29cf12163efa02140a82affe43d2ce3879bef8772960b50954af43b594",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 9575,
+      "size_human": "9.4 KB",
+      "sha256": "ee0e8938ed79a8f2bf721bcd8cf62aa17c3dd04927690d504d00ba052a14fc3a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/documents-types/migrations/001_modeles.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1085,
+      "size_human": "1.1 KB",
+      "sha256": "2601401850221cb06b13f4bc984c90d2fca62ea60b8d904aef3703b3dbac4b99",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/documents-types/pages/imprimer.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1936,
+      "size_human": "1.9 KB",
+      "sha256": "04f6e3b3a1aaf363ec5ca707d4984b18253c17ac461e3ff3af63fc6689e99db2",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 911,
+      "size_human": "911 B",
+      "sha256": "fbda2103394825c292664652ef88191b3761276e9519adbc271cabec224a32b5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/pages/modele.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1744,
+      "size_human": "1.7 KB",
+      "sha256": "38b11df48ef5d90c19f53a505bee61dea5451584f204cea31390f0c940fd8157",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/pages/remplir.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1189,
+      "size_human": "1.2 KB",
+      "sha256": "ede6541702f9c8eaa60d45464a7535999170edb3338a555a9bbfbc824c4674f4",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/documents-types/templates/impression.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1807,
+      "size_human": "1.8 KB",
+      "sha256": "d2499fa33a5e86e5191eec99829953f6e70498a7d98ea77cf813c0b9a56951e3",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1714,
+      "size_human": "1.7 KB",
+      "sha256": "dc710ac103d49e3880b9b984ffb3a29d5cca265a2eb825d6c74b18f89eea5f93",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/templates/modele.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2376,
+      "size_human": "2.3 KB",
+      "sha256": "7b9366f20e74441a3616d1a398794e4b89aaef7d52f9a09a3be0cbd84ab9f57f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/documents-types/templates/remplir.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2811,
+      "size_human": "2.7 KB",
+      "sha256": "1d2a9ee5e837fc3edcad3be9b9123bae8e76939ef8d6a3773a0e6c5d1742bad2",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/enfants/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2204,
+      "size_human": "2.2 KB",
+      "sha256": "ace5542c85501bf6b86df61c6a2f34d49f0e29ec61243a26844b9d3b2b35ff5d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 23476,
+      "size_human": "22.9 KB",
+      "sha256": "971a5bf74252308e1441243928644e4f6f25ec99db6d0fdee2ef9af46aee8936",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/enfants/migrations/001_enfants.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3439,
+      "size_human": "3.4 KB",
+      "sha256": "559996a76d0257a3c3af5b296c49112a62cc4722a28fb734398f8c931bd4b5c8",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/enfants/pages/anniversaires.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 836,
+      "size_human": "836 B",
+      "sha256": "b1054b535a4e1a02ec0d6cc3ad7c51ab47d43ba566a75af4566d7f2b56dc5458",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/pages/appel.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2413,
+      "size_human": "2.4 KB",
+      "sha256": "571550d4941079b7d9f3866873f4a3b80921c1fd5a19de2a2bc56208f2cdb6ce",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/pages/enfant.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3274,
+      "size_human": "3.2 KB",
+      "sha256": "34f184af69565240bad2f26d6ecec6ad35795b0525c5f540b1dae5f5a7c55670",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/pages/groupes.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1634,
+      "size_human": "1.6 KB",
+      "sha256": "d9e1453cb5bea6ff3725ffa527104f475414412b62c3ca16fbe500d34dd52baa",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 540,
+      "size_human": "540 B",
+      "sha256": "1cd6489c687317f777e0d9c7e01fd852e94667fb7f246dad6147bdbc89ba1da4",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/enfants/templates/anniversaires.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2194,
+      "size_human": "2.1 KB",
+      "sha256": "3fcefd6d9370206a887d7fc323aaac331b804235c3e8097b1a355af7ad84ee79",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/templates/appel.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3434,
+      "size_human": "3.4 KB",
+      "sha256": "be0db565914fbe2089d6d141d25b3be2451d47c5b9c4d0d03ff120d227dd743d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/templates/enfant.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 4573,
+      "size_human": "4.5 KB",
+      "sha256": "923cb2d4fac2d8ffca765ebecc283b9202b9dfa492284443b07f36219309ef77",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/templates/groupes.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3146,
+      "size_human": "3.1 KB",
+      "sha256": "f10ef8d561dfa673de8ed4fabf54bd86d87147ed102552ad0eee665e8f606c3e",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2051,
+      "size_human": "2.0 KB",
+      "sha256": "38e949b951d76595fb78e936235b43e2bff598aea5b9436a9b9e313fcdc2c0e3",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/enfants/templates/sous-onglets.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 685,
+      "size_human": "685 B",
+      "sha256": "e7863a849ff96e9fc93ea2affda8bc1c54f9a2f917b61e625c94d4e6a054c62c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/fichiers/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2017,
+      "size_human": "2.0 KB",
+      "sha256": "00f083edcd76c0db6efb21caeeb46afa59c434f0383789c99ba390463f1669c4",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 27497,
+      "size_human": "26.9 KB",
+      "sha256": "0c6833ba9366b52fbd61c9977386e4df7cc1d046f150f9157ca81b22c0e054a7",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/fichiers/migrations/001_fichiers.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2504,
+      "size_human": "2.4 KB",
+      "sha256": "3b1dfb5830db52ec9ad2e29bab3ed323e45b71b083fa38f78d7662959baabeb2",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/migrations/002_cocher_dans_administration.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 475,
+      "size_human": "475 B",
+      "sha256": "4afe572a49484f7ab0c3993644fe74154b3416cf71e4133eb621ffb2d01e9592",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/migrations/003_cocher_dans_tous_les_modules.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 358,
+      "size_human": "358 B",
+      "sha256": "334914b6359fb61dac0cb8b3fd5616b6b42ea98383349808eabd1b819d9ed05e",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/migrations/004_dossiers_automatiques.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 744,
+      "size_human": "744 B",
+      "sha256": "c44bfbd5ba9f37d5bbf72d3fa851e288c1a110d31bfa32a0f8a6ab7c3d8dd9f1",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/fichiers/pages/deposer.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2833,
+      "size_human": "2.8 KB",
+      "sha256": "ae79098f8c0697775a3c6de0d36cfc9250be74d057260d3b35c54c33a6b7cdd6",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/pages/genere.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1358,
+      "size_human": "1.3 KB",
+      "sha256": "9ee370ee191e9c6fab954f103ba0521cc0e098a8c5a073d77680db5087f20c7f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2870,
+      "size_human": "2.8 KB",
+      "sha256": "6b2af06504ad897c71ed413ee07733a3e2b74754b8b301a8685b5439626aa0a4",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/pages/ouvrir.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2202,
+      "size_human": "2.2 KB",
+      "sha256": "0122830ac37aeae0d1674a46d2a45305650da7cdacd99a09606784add855bd73",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/pages/racine.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 547,
+      "size_human": "547 B",
+      "sha256": "988bea81ade0146fb099f6a09b685656b37f2a8412cec7798244272a72947945",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/fichiers/templates/administration.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3458,
+      "size_human": "3.4 KB",
+      "sha256": "4128cae5bf413cef62c3f716f36c11e4de54a4b8ebdc5c7ba0a5f8f4bfbee878",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/fichiers/templates/dossier.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 8067,
+      "size_human": "7.9 KB",
+      "sha256": "042fe5b80be000649e8bbf621d7a22d14dcb6e28b3679b968addd3fd08951a77",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/membres/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 804,
+      "size_human": "804 B",
+      "sha256": "2c4efa0fc66d99bf009bbf42bfdb9bc5a5b086c98e43bff34962e28bdb9363e5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2893,
+      "size_human": "2.8 KB",
+      "sha256": "9f09502353f5870b8f8aeda549f99a5057375948368a7ccfcbcfafcde938993e",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/membres/migrations/001_roles.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1357,
+      "size_human": "1.3 KB",
+      "sha256": "53aa6586688dbf087e4062d5755a6afa605e409d84fa3290e2d08345844704ee",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres/migrations/002_cocher_dans_administration.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 573,
+      "size_human": "573 B",
+      "sha256": "9a078f909dcf9dfeaa374b11e014b4ea6ed40c93fa8e4d6dafaf1656bf3e44c4",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres/migrations/003_supprimer_roles.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 550,
+      "size_human": "550 B",
+      "sha256": "8c48ce955a82b2bf19db533a825012edbba7d0564f83ee4c1dc68b39f766cd70",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/membres/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2063,
+      "size_human": "2.0 KB",
+      "sha256": "2219be649c51a3f7c7d4c29a95835889cd7517eec376332d0ec0a75d0d6a25ed",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/membres/templates/administration.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1031,
+      "size_human": "1.0 KB",
+      "sha256": "4a8c004faf657e5baf253058002f32ebf3d6ddb28d14d67884f387d99ce767ea",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/membres/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3273,
+      "size_human": "3.2 KB",
+      "sha256": "250c15083dd66e977a64c9eb930b29fccce5bffcf4e53683722f0df371a4849a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/modules",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/modules/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 742,
+      "size_human": "742 B",
+      "sha256": "a9d1e647d903950ace4b4ad48c6b51bc4bf8e7b84ed4d7d94d3da2edda240307",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/modules/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 9316,
+      "size_human": "9.1 KB",
+      "sha256": "d859e9f88ac45fdc7cf1b15f332493c0f9a02a667964eacc77afab3e3e974bbb",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/modules/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/modules/migrations/001_cocher_dans_administration.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 432,
+      "size_human": "432 B",
+      "sha256": "b0a124b2b8e65317d6ffa15423db5745f173f553e96d7c2afdbdc2c7ae64d22f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/modules/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/modules/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1513,
+      "size_human": "1.5 KB",
+      "sha256": "5d747eb9350c7d0c810f5a08b21721758dc9b1e343e7a7f9cafb719e02e0103b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/modules/pages/modifier.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3092,
+      "size_human": "3.0 KB",
+      "sha256": "a20edec8a43a16d09e099ec348b4f2029d64d107eb00b72bfde37fe51e60298f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/modules/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/modules/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3920,
+      "size_human": "3.8 KB",
+      "sha256": "f44c30782129a8d1c14029dd64a1ba9d4edb10481ad3fd434e093908185eef0c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/modules/templates/modifier.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5043,
+      "size_human": "4.9 KB",
+      "sha256": "90137b3f8a06bb9310afe9e0f19551b9e7a83ae67c7722d340db661eab16503a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/planning/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2833,
+      "size_human": "2.8 KB",
+      "sha256": "f4636ae87ff9bf80f9ae2f1e44c3e87a6a3ecf4b234afaeb7ab8e9be3869d1b1",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 42856,
+      "size_human": "41.9 KB",
+      "sha256": "ea7fa0041a20b49660da06fa8c0249e60177007abac26fbf0cc293ec86ecdecc",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/planning/migrations/001_planning.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3959,
+      "size_human": "3.9 KB",
+      "sha256": "03c7147840102f3b055d61bc70d56eec751ddb6ef3e031f734f812dd7aee9116",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/migrations/002_indisponibilites.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 666,
+      "size_human": "666 B",
+      "sha256": "c011dfd89052f7abfd3fad18cd74ce021e78e020e7002168ff332ed1fa0786e9",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/migrations/003_competences.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 922,
+      "size_human": "922 B",
+      "sha256": "284b6a649301907922f5e181fd10659a05122a77bcb1e1fa8eb0f7b85f9c6171",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/migrations/004_types_de_culte.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 885,
+      "size_human": "885 B",
+      "sha256": "d4733ed6296dddfba32a30a0a48527b359135c8661166005addfdb0708de6e12",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/migrations/005_cocher_dans_administration.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 539,
+      "size_human": "539 B",
+      "sha256": "3e33f996d0f4ec04ad374f7c582b210c26239dfaf9d24642d20e7317cadcb066",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/planning/pages/culte.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3976,
+      "size_human": "3.9 KB",
+      "sha256": "3eb3b44f6d608956cc295047a86b90413abaa542c4e9210e03e55d956a99a703",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/pages/equipe.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1195,
+      "size_human": "1.2 KB",
+      "sha256": "d6da2918cfd2c10b51daba2234255d5c81204fd135fb97dd132841e2b9392053",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3351,
+      "size_human": "3.3 KB",
+      "sha256": "63483afb9853abf3a12a98a4efec0c1c5db13bebc32a29ce310b2b8d23a1266d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/pages/indisponibilites.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1446,
+      "size_human": "1.4 KB",
+      "sha256": "2730ea615fb3941db630c311cc23871b0737fcb74c34b39a199b6cf7edd0bda0",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/pages/postes.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1901,
+      "size_human": "1.9 KB",
+      "sha256": "7c56b7aef7b3c1a0cc45f5e621e2cab4dac26e2746422083789eafd7862f65db",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/planning/templates/administration.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1721,
+      "size_human": "1.7 KB",
+      "sha256": "ab37bd0102e3894c6a99d409cf9fc6f24408ccfd31bae653f7d7e47fe341654e",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/bouton-refuser.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1084,
+      "size_human": "1.1 KB",
+      "sha256": "485b5232daa089df25964a4c6e400ef156352b404ccc3692d01256017956354b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/culte.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 6063,
+      "size_human": "5.9 KB",
+      "sha256": "42590fc2b622bbc87e214837057925ee2fd04f658a2cd507330af05ba668a33d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/equipe.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1937,
+      "size_human": "1.9 KB",
+      "sha256": "13295b87b86bd5abbd260e80aa531b23805b698cea1c8e75bb74271545a6e094",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/grille-culte.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1470,
+      "size_human": "1.4 KB",
+      "sha256": "25f7e422a40f6bfb0bf37bed97db86fe0355fc387e78ff6cb04a6449810b6714",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5393,
+      "size_human": "5.3 KB",
+      "sha256": "91c9d3a708eda4bae08aa8c5837a3e24a68337f823d34749170e95e49c75745b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/indisponibilites.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2965,
+      "size_human": "2.9 KB",
+      "sha256": "ce5ebc1144b09b25210dc6eaeb4ba9eadfa6956a7f306ca56e9583c98fb26a4d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/postes.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2792,
+      "size_human": "2.7 KB",
+      "sha256": "92bc3b8f42b51db6a9fcacbf2f0046025d33353cf95d9c0470201f47c01986f1",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/sous-onglets.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 552,
+      "size_human": "552 B",
+      "sha256": "db5bbe82acdbdfbd8e41fb18767adbb13dd48091cf40ba8606e6b4b65179a10e",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/planning/templates/tableau-de-bord.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1680,
+      "size_human": "1.6 KB",
+      "sha256": "b0dbeb4986beb48cd9baf4c0519ea198f6e2f19d56c812ac901afbecaec9cc23",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/projets/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1639,
+      "size_human": "1.6 KB",
+      "sha256": "503be58d2e757be50fec50d2254481a54888f05658f4f590e12273a1ff252b51",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 15211,
+      "size_human": "14.9 KB",
+      "sha256": "d326579eaf744687c194d0ce954c973c84e3a8e002d5487e7e74082155d1e2ee",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/projets/migrations/001_projets.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2236,
+      "size_human": "2.2 KB",
+      "sha256": "a6a0277b0c338ae2f06b6e407b682f954092f3e59fefb814dee0cd338be147a5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/migrations/002_cocher_dans_administration.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 615,
+      "size_human": "615 B",
+      "sha256": "ed10509c30bdb769f9bc3f1cd5a31e6a49bfde17da080ccd1cb9e24d171b5a91",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/projets/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 7135,
+      "size_human": "7.0 KB",
+      "sha256": "476b4533bd84bfcef50bf2061a11cf5f20466fd86099a522d40e69d99f4baaaa",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/projets/templates/administration.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1704,
+      "size_human": "1.7 KB",
+      "sha256": "0f369fcd7042e2ccee68bac92f34a38897d4f30347d7dcade625e98e22b41a7d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/templates/choix-qui.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 513,
+      "size_human": "513 B",
+      "sha256": "dd8ed0ed8e27ee638e16e8e90609b65c5e82ea7b8ed69b436949738627b91405",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5730,
+      "size_human": "5.6 KB",
+      "sha256": "eab837c9a4780d5ace40ec720a2499bf10cd5caedcbc473736d815a3e5940223",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/templates/tableau-de-bord.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 893,
+      "size_human": "893 B",
+      "sha256": "c391e67c5d4e45ccf37adbcd2c56ec9587e4ade77440adddfc10a4d6c78f96ac",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/projets/templates/taches.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3981,
+      "size_human": "3.9 KB",
+      "sha256": "290aa8e814cf4e447328cf5352ef4b94b26b4b4872901ead8a4f8a6b22ccac5d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/publications/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2866,
+      "size_human": "2.8 KB",
+      "sha256": "b88d8f7d2c7cb853e5e2c31be3658df27e2d9257e5df140b3ac79c9bc2ae7020",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 29644,
+      "size_human": "28.9 KB",
+      "sha256": "5c25b929389b8df2478d77864be672273ac81f2f3e931fd74fb02c18f781a33a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/migrations",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/publications/migrations/001_publications.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2031,
+      "size_human": "2.0 KB",
+      "sha256": "944665058299ef94924a525d860a94129134d2abf4c560103f8ec49d9fcc7f55",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/migrations/002_newsletter.sql",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2037,
+      "size_human": "2.0 KB",
+      "sha256": "ad88b699e06d008bc558fd92119099d3dd4f35791a67b9f20f3381552877b4d4",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/publications/pages/article.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3257,
+      "size_human": "3.2 KB",
+      "sha256": "fe394eb09fe879d3f83d4b37bc6b01fab50b70ca10bbfc789da5f0b27cdd013c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/blog-article.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 388,
+      "size_human": "388 B",
+      "sha256": "e9389e9d42f94890c08e284e0fea84af9e683c698545a60b0f08f0d398e1f50f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/blog-image.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1298,
+      "size_human": "1.3 KB",
+      "sha256": "2b245406ab23af5d91f064af17df2445323546403c7cf3e1cfff0cb1d8dcde2b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/blog.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 447,
+      "size_human": "447 B",
+      "sha256": "31a758bd34a9323773bbc97181617cd0933c0601a8be1eb08ed097def4569648",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/ecrire.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3011,
+      "size_human": "2.9 KB",
+      "sha256": "123a9924bf237ad51b4791c6a983750e736640282ecbc55609c958004c2d987f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/image.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1112,
+      "size_human": "1.1 KB",
+      "sha256": "8a30e6439cd4d4b9d861e27427d26ba730fe9f73a06df5b01fe950ffeaf441d9",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 806,
+      "size_human": "806 B",
+      "sha256": "745cabb3d17fd03dd00b1d1c6f4cd3ad249219e60d26009329a1b5b82fe85378",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/newsletter-confirmer.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 749,
+      "size_human": "749 B",
+      "sha256": "f46564274f9165de03dc6810cc11fbf872d7a954d5e5ee5020f2f0dfd30deb0b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/newsletter-desinscrire.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1089,
+      "size_human": "1.1 KB",
+      "sha256": "1d99eaf1015899d439cad03d612344199759e8b1f7c034835ab19a90ce6ab287",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/pages/newsletter.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 953,
+      "size_human": "953 B",
+      "sha256": "3410cacc36681a78e550f1eb124494c8566b7ed064a03f4c02e0253a815bee63",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/publications/templates/article.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3947,
+      "size_human": "3.9 KB",
+      "sha256": "b5b5ad3ab1413b103373d767debd169a6cafe8915dc0fed3443f71d9ef968cfc",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/blog-article.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 255,
+      "size_human": "255 B",
+      "sha256": "334e5167d023a5a878522745bd05e00344fff30a87375da84b60117d72713335",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/blog.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 674,
+      "size_human": "674 B",
+      "sha256": "bc6d5410a3731733b2a9684138fad8488d619fc164030d06dea27279b6d633ab",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/contenu-article.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 662,
+      "size_human": "662 B",
+      "sha256": "3d3d9492cc86c760ef2b651bf5076f97f741b086ceb622160f94448160a63076",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/ecrire.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3423,
+      "size_human": "3.3 KB",
+      "sha256": "0f2fc658bd80c6bc00d204c3a898b793da5b2acf6a3a1dff6cbe29f819516610",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/email-confirmer.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 593,
+      "size_human": "593 B",
+      "sha256": "36ee4619645ad0e09b108f7647b908cb4a5dac7662ea7dfef76b2ff0cda88ea5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/email-nouvel-article.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 574,
+      "size_human": "574 B",
+      "sha256": "82025cdb3a1567b7e4a6c072e25d089e205d0a397202c73cb6c661ce5d364ed8",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3294,
+      "size_human": "3.2 KB",
+      "sha256": "8c5a80d9ddbc145551c872cbc084b0fae2a23fa0a70e426cee6ab14ff41005f9",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/newsletter-desinscrire.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 702,
+      "size_human": "702 B",
+      "sha256": "11345080531cd4d27c0507988c14a16eef726fdd7c58e20115e045f74afe8019",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/newsletter-formulaire.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 944,
+      "size_human": "944 B",
+      "sha256": "1942158eb9742950f4d9a2e9b6e76030caf90ef7c45d3890c88227a927d00764",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/newsletter-message.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 224,
+      "size_human": "224 B",
+      "sha256": "813c1f24cc49e4a43ec94f8d9abb532b72242e308d1e686ea6d501d98e886b1c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/programmer.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1326,
+      "size_human": "1.3 KB",
+      "sha256": "f22c8592118fbf3616c54bdc8aaf5420aa0c6acaf92c24839dff0aeaf0d4ef9b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/publications/templates/tableau-de-bord.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 417,
+      "size_human": "417 B",
+      "sha256": "f7e5f38fc714d95ab3a79549378cce10300492a69bb9076ccfa3d4b73d9ee707",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/setly",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/setly/brique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 977,
+      "size_human": "977 B",
+      "sha256": "c6c6bf49396ea38af057e9623a30eef8f2536e6a4437dc17ef347b8247ada150",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Briques/setly/pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Briques/setly/pages/index.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 245,
+      "size_human": "245 B",
+      "sha256": "49588d1d79151a7b2f62011cc4643479dd27f9331f3e0bf86d06da247b1e0cd1",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Noyau/base.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1882,
+      "size_human": "1.8 KB",
+      "sha256": "53c54584941c76848f6fa42ea20deb2164c0c8d8831ebe8a0136f989cb5db8af",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/briques.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 22935,
+      "size_human": "22.4 KB",
+      "sha256": "a5e363dfb7b2b92cff4c8fab55882199d059fa57993f2d38f37fcf48c20ec3c5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/connexion.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 13510,
+      "size_human": "13.2 KB",
+      "sha256": "172baf141b89070a23f2ac2a31014a10c152ffc3726c40333d0a09d051909b95",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/csrf.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1682,
+      "size_human": "1.6 KB",
+      "sha256": "014132d01d0f27c9b8e0e97457e076b36b14699f9f077576d3803a615c515955",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/droits.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3216,
+      "size_human": "3.1 KB",
+      "sha256": "ec9e0d8b89427e632e24e39d4cfe8faa3273838e1faee8be660f132bf4d86ff8",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/emails.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 10017,
+      "size_human": "9.8 KB",
+      "sha256": "3e0d394e034de83457a76ae1b1525a335a0eab57886fdd2720aeba2066a0b6a4",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/fonctions.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 13459,
+      "size_human": "13.1 KB",
+      "sha256": "0bb0bf1222107ab30d5e070c03cbdaf8616e141e2e5fda8c51ed5103a7eabcc7",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/formulaires.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 4676,
+      "size_human": "4.6 KB",
+      "sha256": "3e958b965da7fb1252fd69d93b80366e6c2accb375e9ef27fda3efcafd6f8175",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/icones.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2340,
+      "size_human": "2.3 KB",
+      "sha256": "5a6afcc1a296fa6d2f9c48889207e5ad36d028f37cc9bb3d9d020ffef6a77b11",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/membres.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 16620,
+      "size_human": "16.2 KB",
+      "sha256": "aa4b7a5b74eab50b52fb33aa22c6589bab4d3494a6e3418ca3c319bb1d6e0518",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/menu.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5823,
+      "size_human": "5.7 KB",
+      "sha256": "2b200b109161a45d682c1bb04071d08a6d8fe510a05590f0a868c4ed7aac3015",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/menu.php.bak",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5712,
+      "size_human": "5.6 KB",
+      "sha256": "e5398399ee876b4f89da78c1518ae5dd3f8fe61b8af652b9c5740340eb1f828b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/migrations.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 6305,
+      "size_human": "6.2 KB",
+      "sha256": "9e4a4c54f430e6ad046ab1fa3ca8ea9712e8e05c1d64488bd7137e9293f92859",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Noyau/routeur.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 9941,
+      "size_human": "9.7 KB",
+      "sha256": "e1467227dd972d2c675c6a872983dc332427fe079dfe28a1ffde2f786d55ebcc",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Pages/.DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": "src/Pages/admin",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Pages/admin/emails.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 671,
+      "size_human": "671 B",
+      "sha256": "8118823f7bfe8354c90cc99f98b1d86a9d9b6dd0f43cbcf010cc678cb21d9bc7",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/admin/migrations.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1316,
+      "size_human": "1.3 KB",
+      "sha256": "93770a4ae31600c1e6a37da0ddd747c95a232d2e8782d9ecba3daeba1fb023ca",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/admin/robot.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 554,
+      "size_human": "554 B",
+      "sha256": "e69718e38a434670611ae6eba287c9cd8977fbf23c8b838d0f371c756f3dce56",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/membres",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Pages/membres/deconnexion.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 541,
+      "size_human": "541 B",
+      "sha256": "190a4c79683d4d5bc1f881467d5807bca5d06de41445953b86502352f8c8a2ca",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/membres/mes-modules.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1808,
+      "size_human": "1.8 KB",
+      "sha256": "d23b2974e3658739ff45d793bbb4f777f4171721c431f47077f9833994886701",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/membres/mon-compte.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 4865,
+      "size_human": "4.8 KB",
+      "sha256": "7727d6e7fe78e7b5f6a06ed32c6de0f6da9ef0ae86c371845241214243b9280c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/membres/tableau-de-bord.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1500,
+      "size_human": "1.5 KB",
+      "sha256": "ade1e4438c8d18eda059e3484d5cd867a3616f168c29ff419873ce51e50d9ee9",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/membres/tableau-de-bord.php.bak",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 698,
+      "size_human": "698 B",
+      "sha256": "cc8751a88b4c193ebd31937f46eea22da92058871677bd1940f599904c86f65f",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/membres/tableau-de-bord.php.bak2",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1531,
+      "size_human": "1.5 KB",
+      "sha256": "d371737efe5ca0f9da05548699adef14ce69fd184d061a6cd6064b5443cc2f0a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/preview.py",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 35136,
+      "size_human": "34.3 KB",
+      "sha256": "e82b3470a6bdf6a7f187f140e1fa2c39517099bc184ac9aa92fbbad096a9be0a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "src/Pages/public/accueil.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1389,
+      "size_human": "1.4 KB",
+      "sha256": "bca15ef88ed40667c3993854108020678c84efb9db3378dc8c3b122b1e581268",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/confidentialite.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 328,
+      "size_human": "328 B",
+      "sha256": "675cee5be4ae7a47bb1a5f02eb9f1b0a54f7b8ee36ede6766b501a931c5488dd",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/connexion.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1869,
+      "size_human": "1.8 KB",
+      "sha256": "e012ba5c742dc360b63c15cc4bc6e361fff3f6a23a7d5a53e219ed5e0b130fd6",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/inscription.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3182,
+      "size_human": "3.1 KB",
+      "sha256": "eea43af1f4b143c7ea9a92fca538732e6f7df25d3f7b84a19562dfabc668c9ca",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/mentions-legales.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 332,
+      "size_human": "332 B",
+      "sha256": "577ff66e1e291eb89ced8a1a7138e993b1fe87f94e267ba963f76e4e0dbd5e1e",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/mot-de-passe-oublie.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 909,
+      "size_human": "909 B",
+      "sha256": "cd113d5c320678b526c7dd115f1702a0db14ddeacd0b186adbed730c2c295f65",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/nouveau-mot-de-passe.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1135,
+      "size_human": "1.1 KB",
+      "sha256": "219a180f312a5cc6b9743023a70a374f749be61c85c0cf4aefc9df9d51547934",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/qui-sommes-nous.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 224,
+      "size_human": "224 B",
+      "sha256": "412afcdb53f21af8eb1e70e5d8a5914aecbf0c9245525d84c2240695d3df19fd",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/public/vie-de-l-eglise.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 222,
+      "size_human": "222 B",
+      "sha256": "2f0e4ecaf5ce7ab22c8829ef4663ce55e33846502a571cea751385df26ec0c18",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "src/Pages/routes.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3003,
+      "size_human": "2.9 KB",
+      "sha256": "80a890c5f5bb4e342a6e08ce94e692f647500bf713f53a9c5663fe30746234ec",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "stockage",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "stockage/.DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": "stockage/.gitkeep",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 0,
+      "size_human": "0 B",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "stockage/envois",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "stockage/fichiers",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "taches",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "taches/robot.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 723,
+      "size_human": "723 B",
+      "sha256": "5ccace7729cd3b5b64491a11eb9f3bed40486401090b5805d144569a450064f6",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "templates/.DS_Store",
+      "type": "file",
+      "status": "excluded: binary file skipped"
+    },
+    {
+      "path": "templates/admin",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "templates/admin/emails.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1761,
+      "size_human": "1.7 KB",
+      "sha256": "f80dbda75f72ca80ab083641c5cefd741e47977c9a2611c965c09bf21457849d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/admin/migrations.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1295,
+      "size_human": "1.3 KB",
+      "sha256": "fdc46ae107668a6d973b872edfaccc54542f36a09b5a172163be20b22772c76c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/admin/robot.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 946,
+      "size_human": "946 B",
+      "sha256": "94aa8634ca99fd023d95f943290315271009298635ff69d297f8d6699504cbd8",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/emails",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "templates/emails/bouton.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 361,
+      "size_human": "361 B",
+      "sha256": "bbd2ba382373a48d894ac7fe6d7b80be2627f026bce388c1a5c1fa455ce8d744",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/emails/compte-valide.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 715,
+      "size_human": "715 B",
+      "sha256": "acdb9cce72cbeeb8c2b1224360fe41ef3787a266402dbc9e2f4337fc8165bd0a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/emails/mise-en-page.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2416,
+      "size_human": "2.4 KB",
+      "sha256": "d142ee6e04ec0bc1c2d5fae8244617a4075354320236fca6def614250b9c0e97",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/emails/mot-de-passe-oublie.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 698,
+      "size_human": "698 B",
+      "sha256": "8181d322075a130c3f52bd8c4427d2907a652a1a6b4dc2144551b6e0fbbaf2fb",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/erreurs",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "templates/erreurs/403.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 110,
+      "size_human": "110 B",
+      "sha256": "dc8931ae730f5e68246443a492ca64ed7b1bb82898def96bca9eb1a008d6f0d9",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/erreurs/404.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 101,
+      "size_human": "101 B",
+      "sha256": "305ab5a73b591b0629711ed67ebb1d6c0efc5e081200dfc367a1f474ca06b9a1",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/fleches-formulaire.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 954,
+      "size_human": "954 B",
+      "sha256": "3457e5a209c9c203753a888e3a4aa1089f3023c271f498f9c402d842265096e1",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/fleches.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 529,
+      "size_human": "529 B",
+      "sha256": "66b59b15d977cf65a8098c566822493919bab8e9bf75cb44664857dd3c06b4de",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/layout.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5568,
+      "size_human": "5.4 KB",
+      "sha256": "ffd7d2103e670fa22500597d9b620459fde792802344d1be94b970dd44664f74",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/membres",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "templates/membres/en-attente.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 345,
+      "size_human": "345 B",
+      "sha256": "f752ec71d7f17bed030a6ff4d5769a89f96ce68b22f71caed74b99306e283053",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/membres/mes-modules.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2850,
+      "size_human": "2.8 KB",
+      "sha256": "9795f8edcf377e6d58c708cf854de8cc47ae9a0cac04dda7f924e3c2d6899c43",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/membres/module-vide.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 295,
+      "size_human": "295 B",
+      "sha256": "ed6dc394f213c28676aaf8863251a2ec0f6c1a754d2d8c96dda686ad204a25d8",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/membres/mon-compte.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 5236,
+      "size_human": "5.1 KB",
+      "sha256": "5fa71dfae77b8d934b02e76134aeb5add67da896d179cfcb5f22690d8e4a9e4e",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/membres/onglets-compte.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 460,
+      "size_human": "460 B",
+      "sha256": "95fb4bc6980ae6ffdfff4485bee7c5f05f66d9c60066df38a4ae03329e36a918",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/membres/tableau-de-bord.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2081,
+      "size_human": "2.0 KB",
+      "sha256": "75a1992c159b353e2dc99929df070904dbe800accc401da1fa5a441a7ce77a1c",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/membres/tableau-de-bord.php.bak",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 982,
+      "size_human": "982 B",
+      "sha256": "32bc1ac3a59b70c52d24572710c71a3a622f693de777a9753ee7f24cdee1923d",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/page-publique.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 4426,
+      "size_human": "4.3 KB",
+      "sha256": "5a7fc2b118c6da49bc6e3d3a5a1ccb43ec9efe727879857fb263d82de2afc4c8",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/page-seule.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1243,
+      "size_human": "1.2 KB",
+      "sha256": "d493ba7197ef8779272a8d274017d88f72c818f4ee95e82b7cb045724eda5223",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "templates/public/accueil.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1732,
+      "size_human": "1.7 KB",
+      "sha256": "4ef1c36c99e8ff48e71bb1cde3eeb880ab8cb34639bd2c46c37a073fdf0e5c39",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/confidentialite.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2930,
+      "size_human": "2.9 KB",
+      "sha256": "f357343f16d92e48e5337cafe9c0b8188df539823143fc52355a99f5ffd1e411",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/connexion.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1059,
+      "size_human": "1.0 KB",
+      "sha256": "943404044cbe2487f0bb44c512aa14182ef5dee4ec8c84a488476e4e472e6d56",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/inscription.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 3787,
+      "size_human": "3.7 KB",
+      "sha256": "f0ebb6370cff4f42b1fd531946ae0a3b37d21312083ee59cc8c65e64957f0ef3",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/legal.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 363,
+      "size_human": "363 B",
+      "sha256": "006c967c250a8279722d89562c71cc6bfe23420a66b8fe9d69db3b2e46d2cb48",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/mentions-legales.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1593,
+      "size_human": "1.6 KB",
+      "sha256": "de4b46ae2f8bc4839914739158da7f758cb77d861b0eff3b044b71be57e2c802",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/mot-de-passe-oublie.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1162,
+      "size_human": "1.1 KB",
+      "sha256": "a83faa97f633963ec14314b31dc37f70fec68b0b038397d51f45b33012bba5f6",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/nouveau-mot-de-passe.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1521,
+      "size_human": "1.5 KB",
+      "sha256": "76a07f3faccf190aac4338ffe721abaaa9b4b29299bfaad23f7bc68bf939e962",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/qui-sommes-nous.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 681,
+      "size_human": "681 B",
+      "sha256": "e404c40b790b20bd153b461b3d44541c1abdcb64735604f99adca423de80384b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections",
+      "type": "directory",
+      "status": "included in tree"
+    },
+    {
+      "path": "templates/public/sections/activites.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1469,
+      "size_human": "1.4 KB",
+      "sha256": "3473115725ae2f89a82fe838b6aa0342475f9a83df25faec072feb56e35f237b",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/bapteme.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 816,
+      "size_human": "816 B",
+      "sha256": "c32d3535e8c83f3df24da84c3a0e92d4c4bf5b255206cc5dd075c78d2816902a",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/blog.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1032,
+      "size_human": "1.0 KB",
+      "sha256": "929a3a80625c17e6b36a476be2082aec15349bfdb34dbc07cdb6d29997a2fd56",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/dons.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 618,
+      "size_human": "618 B",
+      "sha256": "356fbb208d6d1b369270b4721526dbcbdb9aacc20fb2cc845f17812d89dd51fb",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/enfants.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1199,
+      "size_human": "1.2 KB",
+      "sha256": "8d16fc1062842a25b4cc2f49d59db2c245c26e96ec64ba71ad351c4deece6183",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/equipe.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 646,
+      "size_human": "646 B",
+      "sha256": "c045e8330a6b926c27082cc92d40207afa5bbeb97fd290b23f9b54bb9071c170",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/foi.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 4348,
+      "size_human": "4.2 KB",
+      "sha256": "c587c8eca8143c59166c44cffc7d71e057e6add65fe6e35a9fca27dbd1ca69e5",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/horaires.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 932,
+      "size_human": "932 B",
+      "sha256": "682c9e95da98a6bb56e750275106fd69b0c018bfacf0f8b472b145cfb1ae47f6",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/nous-trouver.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 1205,
+      "size_human": "1.2 KB",
+      "sha256": "23e5d54f9e2e889a5ed99978236ef1f6820d08532183f92e605c69635f8b1c13",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/sections/rendez-vous.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 2425,
+      "size_human": "2.4 KB",
+      "sha256": "f02110f41820945963054376d565b2f23466f752e3ef516f098b2e8fdcef02e3",
+      "encoding_detected": "text (utf-8)"
+    },
+    {
+      "path": "templates/public/vie-de-l-eglise.php",
+      "type": "file",
+      "status": "included",
+      "size_bytes": 577,
+      "size_human": "577 B",
+      "sha256": "9e34c6b9e857cc8e0dd62a45a82d1e4067bebc7c6469fb8cd7258c1b21f89abb",
+      "encoding_detected": "text (utf-8)"
+    }
+  ],
+  "security_notes": [
+    "Secret detection is best-effort and cannot guarantee all credentials are removed.",
+    "Review snapshots manually before sharing.",
+    "Production data, credentials, private keys, and customer information must not be shared.",
+    "The script reads source files and does not modify them."
+  ]
+}

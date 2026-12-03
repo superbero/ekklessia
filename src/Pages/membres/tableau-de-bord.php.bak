@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+// Tableau de bord : la page d'accueil d'Ekklesia après connexion.
+// $membre est fourni par le gardien, qui a déjà vérifié les droits.
+//
+// Les raccourcis vers mes modules sont du noyau. Tout le reste (prochains
+// services, etc.) vient des briques par la prise « tableau_de_bord » :
+// cette page ne connaît aucune brique par son nom (voir src/Noyau/briques.php).
+
+$mes_modules = array_filter(mes_modules($membre), fn($m) => $m['type'] !== 'administration');
+
+afficher_page('Tableau de bord', 'membres/tableau-de-bord', [
+    'membre'      => $membre,
+    'mes_modules' => $mes_modules,
+    'blocs'       => contributions('tableau_de_bord', $membre),
+]);

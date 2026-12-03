@@ -1,0 +1,240 @@
+<!doctype html>
+<!-- =====================================================================
+     SITE DE L'ÉGLISE DE RÉVEIL - BEAUVAIS (index.html : le contenu de la page)
+     La mise en forme est dans css/style.css, le menu mobile dans js/script.js
+     ===================================================================== -->
+<html lang="fr">
+<head>
+<!-- Encodage des caractères (permet d'afficher les accents correctement) -->
+<meta charset="utf-8">
+<!-- Adapte l'affichage à la taille de l'écran (indispensable sur téléphone) -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Titre affiché dans l'onglet du navigateur et dans les résultats Google -->
+<title>Église de Réveil Beauvais</title>
+<!-- ▼▼▼ À SUPPRIMER LE JOUR DU LANCEMENT OFFICIEL ▼▼▼
+     Cette ligne demande à Google (et aux autres moteurs de recherche) de ne pas
+     afficher le site dans les résultats. Supprimer la ligne <meta name="robots"...>
+     ci-dessous (et ce commentaire) pour que le site soit trouvable sur Google.
+     Penser aussi à supprimer le fichier .htaccess (voir le commentaire dedans). -->
+<meta name="robots" content="noindex, nofollow">
+<!-- ▲▲▲ FIN DE LA PARTIE À SUPPRIMER ▲▲▲ -->
+<!-- Petit résumé affiché sous le titre dans les résultats Google -->
+<meta name="description" content="Église évangélique de Réveil à Beauvais : culte le dimanche à 10h, rencontre de prière le vendredi à 19h30. 30-32 rue Bossuet, 60000 Beauvais.">
+<!-- Chargement des polices Montserrat (titres) et Source Sans 3 (texte) depuis Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<!-- Feuille de style du site -->
+<link rel="stylesheet" href="style.css">
+<!-- Petite icône dans l'onglet du navigateur -->
+<link rel="icon" type="image/png" href="img/flame.png">
+</head>
+<body>
+<!-- ========== EN-TÊTE : petit logo + menu (reste visible en haut de l'écran) ========== -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#accueil"><img src="img/flame.png" alt=""><span>Église <em>de Réveil</em><br>Beauvais</span></a>
+    <!-- Bouton "Menu" : visible seulement sur téléphone/tablette -->
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <!-- Liens du menu : chaque href="#..." renvoie vers la section qui a le même id -->
+    <nav id="menu">
+      <ul>
+        <li><a href="#horaires">Horaires</a></li>
+        <li><a href="#qui">Qui sommes-nous</a></li>
+        <li><a href="#equipe">Équipe</a></li>
+        <li><a href="#activites">Activités</a></li>
+        <li><a href="#enfants">Enfants</a></li>
+        <li><a href="#bapteme">Baptême</a></li>
+        <li><a href="#evenements">Événements</a></li>
+        <li><a href="#venir">Nous trouver</a></li>
+        <li><a href="#dons">Dons</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========== ACCUEIL : grand logo, message de bienvenue, boutons et verset ========== -->
+  <section id="accueil" class="hero">
+    <div class="wrap">
+      <div>
+        <img class="hero-logo" src="img/logo.png" alt="Église de Réveil Beauvais" width="720" height="308">
+        <h1>Église évangélique à Beauvais</h1>
+        <p class="welcome">Bienvenue chez toi !</p>
+        <div class="cta">
+          <a class="btn btn-main" href="#horaires">Nos horaires</a>
+          <a class="btn btn-ghost" href="#evenements">Nos événements</a>
+          <a class="btn btn-ghost" href="#venir">Nous trouver</a>
+        </div>
+      </div>
+      <div class="verse">
+        <blockquote>« Ô Éternel, accomplis ton œuvre dans le cours des années ! »</blockquote>
+        <cite>Habacuc 3:2</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NOS RENDEZ-VOUS : horaires des cultes ========== -->
+  <section id="horaires" class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow">Chaque semaine</p>
+      <h2>Nos rendez-vous</h2>
+      <div class="times">
+        <div class="time">
+          <div class="hour">10h</div>
+          <div class="day">Dimanche</div>
+          <div class="what">Culte : louange, prédication et communion fraternelle</div>
+        </div>
+        <div class="time">
+          <div class="hour">19h30</div>
+          <div class="day">Vendredi</div>
+          <div class="what">Rencontre de prière</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUI SOMMES-NOUS : remplacer les cadres "Texte à ajouter" par de vrais paragraphes <p> ========== -->
+  <section id="qui" class="sec">
+    <div class="wrap">
+      <h2>Qui sommes-nous ?</h2>
+      <div class="about">
+        <div>
+          <h3>Notre histoire</h3>
+          <div class="slot">Texte à ajouter</div>
+        </div>
+        <div>
+          <h3>Ce que nous croyons</h3>
+          <div class="slot">Points de foi à ajouter</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ÉQUIPE PASTORALE ========== -->
+  <section id="equipe" class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow">Ceux qui nous accompagnent</p>
+      <h2>L'équipe pastorale</h2>
+      <div class="team">
+        <div class="member"><div><h3>David et Magali Renaud</h3><p>Pasteurs</p></div></div>
+        <div class="member"><div><h3>Charly et Céline Renaud</h3><p>Équipe pastorale</p></div></div>
+        <div class="member"><div><h3>Vincent et Elise Duputel</h3><p>Équipe pastorale</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NOS ACTIVITÉS : une <div class="act"> par activité (copier-coller un bloc pour en ajouter une) ========== -->
+  <section id="activites" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Vie de l'église</p>
+      <h2>Nos activités</h2>
+      <div class="acts">
+        <div class="act"><h3>Rencontre des sœurs</h3><p>Un temps de partage, de prière et d'encouragement entre sœurs.</p></div>
+        <div class="act"><h3>Rencontre des frères</h3><p>Un temps de partage, de prière et d'encouragement entre frères.</p></div>
+        <div class="act"><h3>Rencontre des couples</h3><p>Pour les couples mariés ou engagés : un moment pour se construire sur la foi.</p></div>
+        <div class="act"><h3>Groupe de jeunes</h3><span class="freq">À partir de 18 ans</span><p>Pour les jeunes adultes, sans limite d'âge : partage, louange et bons moments.</p></div>
+        <div class="act"><h3>Petit-déjeuner</h3><span class="freq">Un dimanche par mois</span><p>On commence la journée autour d'un bon petit-déjeuner partagé.</p></div>
+        <div class="act"><h3>Agape</h3><span class="freq">Un dimanche par mois</span><p>Un repas du midi tous ensemble, pour prendre le temps de se connaître.</p></div>
+        <div class="act"><h3>Soirée louange</h3><span class="freq">2 fois par an</span><p>Une soirée entière pour chanter, prier et adorer Dieu ensemble.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ÉDUCATION CHRÉTIENNE : groupes d'enfants ========== -->
+  <section id="enfants" class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow">Enfants et ados</p>
+      <h2>L'éducation chrétienne</h2>
+      <p class="lead">Pendant le culte, les plus jeunes sont accueillis dans des groupes adaptés à leur âge.</p>
+      <div class="kids">
+        <div class="kid"><div class="age">0-4 <small>ans</small></div><h3>Garderie</h3><p>Les tout-petits sont gardés en sécurité pendant que les parents suivent le culte.</p></div>
+        <div class="kid"><div class="age">4-7 <small>ans</small></div><h3>Les papillons</h3><p>Découvrir les histoires de la Bible avec des chants et des activités.</p></div>
+        <div class="kid"><div class="age">8-11 <small>ans</small></div><h3>Les pré-ados</h3><p>Apprendre à connaître Dieu et grandir ensemble dans la foi.</p></div>
+        <div class="kid"><div class="age">12-16 <small>ans</small></div><h3>Les ados</h3><p>Un espace pour échanger, poser ses questions et vivre sa foi entre ados.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LE BAPTÊME ========== -->
+  <section id="bapteme" class="sec">
+    <div class="wrap">
+      <h2>Le baptême</h2>
+      <div class="bapt">
+        <div>
+          <p>Vous souhaitez vous faire baptiser, ou simplement mieux comprendre ce qu'est le baptême ?</p>
+          <p>Quelle que soit votre question, n'hésitez pas à nous contacter. Nous serons heureux d'en parler avec vous.</p>
+        </div>
+        <div class="panel">
+          <h3>Une question sur le baptême ?</h3>
+          <p class="lead">Écrivez-nous ou venez nous voir après le culte du dimanche.</p>
+          <a class="btn btn-main" href="#venir">Nous contacter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCHAINS ÉVÉNEMENTS : une <div class="ev"> par événement (penser à retirer ceux qui sont passés) ========== -->
+  <section id="evenements" class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow">À venir</p>
+      <h2>Prochains événements</h2>
+      <div class="events">
+        <div class="ev"><div class="date"><b>1</b><span>Nov.</span></div><div><h3>Petit-déjeuner de l'église</h3><p>Dimanche 1er novembre</p></div></div>
+        <div class="ev"><div class="date"><b>13</b><span>Nov.</span></div><div><h3>Rencontre des couples</h3><p>Vendredi 13 novembre</p></div></div>
+        <div class="ev"><div class="date"><b>13</b><span>Déc.</span></div><div><h3>Fête de Noël</h3><p>Dimanche 13 décembre</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NOUS TROUVER : adresse, contact et réseaux sociaux ========== -->
+  <section id="venir" class="sec">
+    <div class="wrap">
+      <h2>Nous trouver</h2>
+      <div class="visit">
+        <div class="panel">
+          <h3>Adresse</h3>
+          <p class="addr">30-32 rue Bossuet<br>60000 Beauvais</p>
+          <p class="lead">Oise, France</p>
+          <a class="btn btn-main" href="https://www.google.com/maps/search/?api=1&query=30+rue+Bossuet+60000+Beauvais" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+        <div class="panel">
+          <h3>Contact</h3>
+          <dl class="contact-list">
+            <dt>E-mail</dt><dd>eglisereveilbeauvais@gmail.com</dd>
+            <!-- Remplacer <span class="blank"></span> par le numéro, ex. : <dd>03 44 00 00 00</dd> -->
+            <dt>Fixe</dt><dd><span class="blank"></span></dd>
+            <dt>Portable</dt><dd><span class="blank"></span></dd>
+          </dl>
+          <div class="socials">
+            <a href="https://www.instagram.com/eglisedereveil/" target="_blank" rel="noopener">Instagram · @eglisedereveil</a>
+            <a href="https://www.facebook.com/share/1MBtNjvK6z/" target="_blank" rel="noopener">Facebook · Eglise de Réveil Beauvais</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOUTENIR L'ÉGLISE : lien vers HelloAsso ========== -->
+  <section id="dons" class="give">
+    <div class="wrap">
+      <div>
+        <h2>Soutenir l'église</h2>
+        <p>Vos dons permettent de faire vivre l'église et ses activités. Le paiement en ligne est sécurisé par HelloAsso. Merci pour votre générosité !</p>
+      </div>
+      <a class="btn" href="https://www.helloasso.com/associations/eglise-evangelique-de-reveil-de-beauvais" target="_blank" rel="noopener">Faire un don sur HelloAsso</a>
+    </div>
+  </section>
+</main>
+
+<!-- ========== PIED DE PAGE ========== -->
+<footer>
+  <div class="wrap">
+    <span>© 2026 Église de Réveil Beauvais</span>
+    <span>30-32 rue Bossuet, 60000 Beauvais</span>
+  </div>
+</footer>
+
+<!-- Script qui ouvre et ferme le menu sur téléphone -->
+<script src="script.js"></script>
+</body>
+</html>

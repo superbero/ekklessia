@@ -1,0 +1,40 @@
+# ============================================================
+# Ce que GitHub ne doit JAMAIS recevoir.
+# GitHub ne garde que le code : la base de données et les fichiers déposés
+# par les membres sont sauvegardés par Infomaniak.
+# ============================================================
+
+# --- Secrets : mots de passe et identifiants -----------------
+# Identifiants de la base (le modèle à copier : config/db.exemple.php)
+config/db.php
+# Mot de passe de la boîte mail d'envoi (le modèle : config/email.exemple.php)
+config/email.php
+
+# --- Données des membres et du site --------------------------
+# Fichiers déposés, images d'articles, emails enregistrés en local,
+# verrou du robot… Seul le dossier vide est gardé (.gitkeep)
+stockage/*
+!stockage/.gitkeep
+
+# Sauvegardes et exports de base (ex. avant une migration, ou un export de Setly)
+*.sql.gz
+*.dump
+sauvegardes/
+/*.sql
+
+# --- Fichiers d'Infomaniak à la racine -----------------------
+# Créés par l'hébergeur, pas par nous. Attention : public/.htaccess et
+# public/.user.ini, eux, font partie du projet (le « / » du début ne vise
+# que la racine).
+/.htaccess
+/.user.ini
+/.infomaniak-maintenance.html
+
+# --- Fichiers du Mac et des éditeurs -------------------------
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# --- Journaux d'erreurs ---------------------------------------
+*.log
