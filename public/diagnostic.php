@@ -4,12 +4,25 @@
 // Elle vérifie que le socle est bien branché sur le serveur.
 // C'est un vrai fichier : le .htaccess la laisse passer sans
 // passer par le gardien, pour qu'elle marche même si le gardien plante.
+// En production, réservée à APP_DEBUG + 127.0.0.1 (leçon n°9 de l'audit).
 // ============================================================
+
+// Vérification de l'accès AVANT de charger le noyau : en production,
+// seul localhost peut accéder à cette page (pas de compte requis,
+// donc pas de gardien pour la protéger).
+if (!defined('APP_DEBUG') || !APP_DEBUG) {
+    if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+        http_response_code(404);
+        exit;
+    }
+}
 
 // On force l'affichage des erreurs ici, même si debug = false,
 // pour voir la vraie cause d'un problème (leçon n°9).
 ini_set('display_errors', '1');
 error_reporting(E_ALL);
+
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $verifs = [];
 $bootstrap_ok = false;
@@ -85,6 +98,13 @@ $verifs[] = [
     'config/db.php présent, hors de public/',
     is_file(__DIR__ . '/../config/db.php') && !is_dir(__DIR__ . '/config'),
     'Copier config/db.exemple.php en config/db.php et le remplir',
+];
+
+// 9. config/setlymusic.php présent et secrets configurés (gateway Ekklesia → Setly)
+$verifs[] = [
+    'config/setlymusic.php présent et secrets configurés',
+    is_file(__DIR__ . '/../config/setlymusic.php'),
+    'Copier config/setlymusic.exemple.php en config/setlymusic.php et remplir les secrets',
 ];
 
 $tout_ok = !in_array(false, array_column($verifs, 1), true);

@@ -23,7 +23,7 @@ if ($secret === '' || str_starts_with($secret, 'CHANGER')) {
     api_setly_erreur(500, 'Secret de synchronisation non configuré.');
 }
 
-$recu = $_SERVER['HTTP_X_SYNC_TOKEN'] ?? ($_GET['jeton'] ?? '');
+$recu = $_SERVER['HTTP_X_SYNC_TOKEN'] ?? '';
 if (!is_string($recu) || !hash_equals($secret, $recu)) {
     api_setly_erreur(403, 'Jeton de synchronisation invalide.');
 }

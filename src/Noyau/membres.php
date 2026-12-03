@@ -67,13 +67,36 @@ function modifier_mot_de_passe_membre(int $membre_id, string $mot_de_passe): voi
 }
 
 /**
- * Supprime un compte. Appartenances, demandes et sessions partent avec
- * (ON DELETE CASCADE) : quand quelqu'un quitte l'église, ses données
- * partent aussi (décision du plan).
+ * Supprime un compte. Avant d'effacer le membre, on le fait sortir de
+ * chaque module auquel il appartient : ainsi l'événement
+ * « membre_quitte_module » est annoncé et chaque brique (Planning, Fichiers,
+ * Enfants…) peut nettoyer ses données. Les appartenances, demandes et
+ * sessions partent ensuite avec le compte (ON DELETE CASCADE).
+ *
+ * Quand quelqu'un quitte l'église, ses données partent aussi (décision du plan).
  */
 function supprimer_membre(int $membre_id): void
 {
+    // Modules dont la personne fait partie (appartenances acceptées).
+    // sortir_du_module() gère sa propre transaction et annonce l'événement
+    // « membre_quitte_module » pour que chaque brique nettoie ses données.
+    $req = base()->prepare(
+        "SELECT module_id FROM module_membres
+         WHERE membre_id = ? AND statut = 'accepte'"
+    );
+    $req->execute([$membre_id]);
+    foreach ($req->fetchAll(PDO::FETCH_COLUMN) as $module_id) {
+        sortir_du_module((int) $module_id, $membre_id);
+    }
+
+    // Puis le compte lui-même : appartenances, demandes et sessions partent
+    // avec (ON DELETE CASCADE sur les clés étrangères de module_membres,
+    // sessions_persistantes, tentatives_connexion, jetons_mot_de_passe).
     base()->prepare('DELETE FROM membres WHERE id = ?')->execute([$membre_id]);
+
+    // Notifie SetlyMusic si le membre était lié via le SSO (shadow account).
+    // L'échec de cette notification ne bloque pas la suppression Ekklesia.
+    sso_setlymusic_notifier_suppression($membre_id);
 }
 
 function email_deja_utilise(string $email, ?int $sauf_membre_id = null): bool

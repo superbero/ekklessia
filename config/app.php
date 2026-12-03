@@ -8,7 +8,7 @@ return [
     // true pendant qu'on construit : les erreurs s'affichent à l'écran.
     // À passer à false quand les membres commencent à utiliser le site,
     // sinon un visiteur pourrait voir des détails techniques en cas de bug.
-    'debug' => true,
+    'debug' => false,
 
     // Les cultes du dimanche sont créés tout seuls par le Planning : le
     // dimanche qui arrive et les suivants ('a_l_avance'), pour que les

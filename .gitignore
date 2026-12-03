@@ -9,6 +9,8 @@
 config/db.php
 # Mot de passe de la boîte mail d'envoi (le modèle : config/email.exemple.php)
 config/email.php
+# Secrets SSO et sync vers SetlyMusic (le modèle : config/setlymusic.exemple.php)
+config/setlymusic.php
 
 # --- Données des membres et du site --------------------------
 # Fichiers déposés, images d'articles, emails enregistrés en local,
