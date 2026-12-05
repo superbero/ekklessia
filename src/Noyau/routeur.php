@@ -22,7 +22,16 @@ function demarrer_gardien(): void
     contexte('chemin', '/' . implode('/', $morceaux));
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        verifier_csrf();
+        // Les routes déclarées avec 'csrf' => false sont des appels
+        // serveur-à-serveur (webhooks, APIs) : elles ne viennent pas
+        // d'un formulaire navigateur, donc pas de jeton CSRF.
+        // Leur authentification repose sur un en-tête secret (X-Sync-Token).
+        $uri = ltrim($_SERVER['REQUEST_URI'] ?? '/', '/');
+        $route_courante = routes_communes()[$uri] ?? null;
+        $csrf_requis = $route_courante === null || ($route_courante['csrf'] ?? true) !== false;
+        if ($csrf_requis) {
+            verifier_csrf();
+        }
     }
 
     if (($morceaux[0] ?? '') === 'm') {

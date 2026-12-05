@@ -198,3 +198,209 @@ function sso_setlymusic_url_membre(array $membre, ?string $redirect = null): str
          . '/sso-login.php?token=' . urlencode($token)
          . '&redirect=' . urlencode($redirect);
 }
+
+// ============================================================
+// Webhook SetlyMusic → Ekklesia (Phase 2).
+// ============================================================
+
+function sso_setlymusic_traiter_evenement_setly(array $événement): bool
+{
+    $type = (string) ($événement['type'] ?? '');
+    sso_setlymusic_log('Webhook Setly reçu : type=' . $type . ' données=' . json_encode($événement, JSON_UNESCAPED_UNICODE));
+
+    $traité = match ($type) {
+        'culte_cree'             => sso_setlymusic_webhook_culte_cree($événement),
+        'culte_modifie'          => sso_setlymusic_webhook_culte_modifie($événement),
+        'culte_supprime'         => sso_setlymusic_webhook_culte_supprime($événement),
+        'membre_ajoute_equipe'   => sso_setlymusic_webhook_membre_equipe($événement, true),
+        'membre_retire_equipe'   => sso_setlymusic_webhook_membre_equipe($événement, false),
+        default                  => false,
+    };
+
+    if ($traité) {
+        sso_setlymusic_log('Webhook Setly traité : type=' . $type);
+    } else {
+        sso_setlymusic_log('Webhook Setly ignoré (type inconnu) : type=' . $type);
+    }
+    return $traité;
+}
+
+/** Culte créé dans Setly → crée un événement dans le calendrier Ekklesia. */
+function sso_setlymusic_webhook_culte_cree(array $événement): bool
+{
+    if (!function_exists('calendrier_enregistrer_evenement')) {
+        charger_brique('calendrier');
+    }
+    if (!function_exists('calendrier_enregistrer_evenement')) {
+        sso_setlymusic_log('Webhook culte_cree : brique calendrier non chargée.');
+        return false;
+    }
+
+    $module = module_par_slug((string) reglage('service_louange', ''));
+    if ($module === null) {
+        sso_setlymusic_log('Webhook culte_cree : module Louange introuvable.');
+        return false;
+    }
+
+    $admin = membre_par_role('admin');
+    if ($admin === null) {
+        sso_setlymusic_log('Webhook culte_cree : aucun admin trouvé pour créer l\'événement.');
+        return false;
+    }
+
+    $saisie = [
+        'titre'       => (string) ($événement['titre'] ?? 'Culte Setly'),
+        'date_debut'  => (string) ($événement['date_debut'] ?? ''),
+        'date_fin'    => (string) ($événement['date_fin'] ?? ''),
+        'heure_debut' => (string) ($événement['heure_debut'] ?? ''),
+        'heure_fin'   => (string) ($événement['heure_fin'] ?? ''),
+        'lieu'        => (string) ($événement['lieu'] ?? ''),
+        'description' => (string) ($événement['description'] ?? ''),
+        'public'      => !empty($événement['public']),
+        'habituel'    => !empty($événement['habituel']),
+    ];
+
+    $résultat = calendrier_enregistrer_evenement(null, $saisie, (int) $admin['id']);
+    if (is_array($résultat)) {
+        sso_setlymusic_log('Webhook culte_cree : erreurs de validation : ' . json_encode($résultat, JSON_UNESCAPED_UNICODE));
+        return false;
+    }
+
+    $evenementId = (int) $résultat;
+    $setlyId = isset($événement['setly_id']) ? (int) $événement['setly_id'] : null;
+    if ($setlyId !== null) {
+        base()->prepare('UPDATE evenements SET setly_id = ? WHERE id = ?')->execute([$setlyId, $evenementId]);
+        sso_setlymusic_log('Webhook culte_cree : événement id=' . $evenementId . ' lié à setly_id=' . $setlyId);
+    }
+
+    return true;
+}
+
+/** Culte modifié dans Setly → met à jour l'événement Ekklesia correspondant. */
+function sso_setlymusic_webhook_culte_modifie(array $événement): bool
+{
+    $setlyId = isset($événement['setly_id']) ? (int) $événement['setly_id'] : null;
+    if ($setlyId === null) {
+        sso_setlymusic_log('Webhook culte_modifie : setly_id manquant.');
+        return false;
+    }
+
+    $req = base()->prepare('SELECT id FROM evenements WHERE setly_id = ?');
+    $req->execute([$setlyId]);
+    $ligne = $req->fetch();
+    if ($ligne === false) {
+        sso_setlymusic_log('Webhook culte_modifie : aucun événement Ekklesia pour setly_id=' . $setlyId);
+        return false;
+    }
+
+    if (!function_exists('calendrier_enregistrer_evenement')) {
+        charger_brique('calendrier');
+    }
+    if (!function_exists('calendrier_enregistrer_evenement')) {
+        sso_setlymusic_log('Webhook culte_modifie : brique calendrier non chargée.');
+        return false;
+    }
+
+    $admin = membre_par_role('admin');
+    if ($admin === null) {
+        sso_setlymusic_log('Webhook culte_modifie : aucun admin trouvé.');
+        return false;
+    }
+
+    $saisie = [
+        'titre'       => (string) ($événement['titre'] ?? 'Culte Setly'),
+        'date_debut'  => (string) ($événement['date_debut'] ?? ''),
+        'date_fin'    => (string) ($événement['date_fin'] ?? ''),
+        'heure_debut' => (string) ($événement['heure_debut'] ?? ''),
+        'heure_fin'   => (string) ($événement['heure_fin'] ?? ''),
+        'lieu'        => (string) ($événement['lieu'] ?? ''),
+        'description' => (string) ($événement['description'] ?? ''),
+        'public'      => !empty($événement['public']),
+        'habituel'    => !empty($événement['habituel']),
+    ];
+
+    $résultat = calendrier_enregistrer_evenement((int) $ligne['id'], $saisie, (int) $admin['id']);
+    if (is_array($résultat)) {
+        sso_setlymusic_log('Webhook culte_modifie : erreurs : ' . json_encode($résultat, JSON_UNESCAPED_UNICODE));
+        return false;
+    }
+
+    sso_setlymusic_log('Webhook culte_modifie : événement id=' . $ligne['id'] . ' (setly_id=' . $setlyId . ') mis à jour.');
+    return true;
+}
+
+/** Culte supprimé dans Setly → supprime l'événement Ekklesia correspondant. */
+function sso_setlymusic_webhook_culte_supprime(array $événement): bool
+{
+    $setlyId = isset($événement['setly_id']) ? (int) $événement['setly_id'] : null;
+    if ($setlyId === null) {
+        sso_setlymusic_log('Webhook culte_supprime : setly_id manquant.');
+        return false;
+    }
+
+    $req = base()->prepare('SELECT id FROM evenements WHERE setly_id = ?');
+    $req->execute([$setlyId]);
+    $ligne = $req->fetch();
+    if ($ligne === false) {
+        sso_setlymusic_log('Webhook culte_supprime : aucun événement Ekklesia pour setly_id=' . $setlyId);
+        return false;
+    }
+
+    if (!function_exists('calendrier_supprimer_evenement')) {
+        charger_brique('calendrier');
+    }
+    calendrier_supprimer_evenement((int) $ligne['id']);
+
+    sso_setlymusic_log('Webhook culte_supprime : événement id=' . $ligne['id'] . ' (setly_id=' . $setlyId . ') supprimé.');
+    return true;
+}
+
+/** Membre ajouté/retiré d'une équipe dans Setly → met à jour les compétences Planning. */
+function sso_setlymusic_webhook_membre_equipe(array $événement, bool $ajouter): bool
+{
+    $membreId = isset($événement['membre_id']) ? (int) $événement['membre_id'] : null;
+    $posteId  = isset($événement['poste_id']) ? (int) $événement['poste_id'] : null;
+    if ($membreId === null || $posteId === null) {
+        sso_setlymusic_log('Webhook membre_equipe : membre_id ou poste_id manquant.');
+        return false;
+    }
+
+    // Vérifie que le poste appartient au module Louange (sécurité)
+    $module = module_par_slug((string) reglage('service_louange', ''));
+    if ($module === null) {
+        sso_setlymusic_log('Webhook membre_equipe : module Louange introuvable.');
+        return false;
+    }
+    $req = base()->prepare('SELECT id FROM planning_postes WHERE id = ? AND module_id = ?');
+    $req->execute([$posteId, (int) $module['id']]);
+    if ($req->fetch() === false) {
+        sso_setlymusic_log('Webhook membre_equipe : poste id=' . $posteId . ' n\'appartient pas au module Louange.');
+        return false;
+    }
+
+    if ($ajouter) {
+        base()->prepare('INSERT IGNORE INTO planning_competences (poste_id, membre_id) VALUES (?, ?)')
+            ->execute([$posteId, $membreId]);
+        sso_setlymusic_log('Webhook membre_ajoute_equipe : membre id=' . $membreId . ' → poste id=' . $posteId);
+    } else {
+        base()->prepare('DELETE FROM planning_competences WHERE poste_id = ? AND membre_id = ?')
+            ->execute([$posteId, $membreId]);
+        sso_setlymusic_log('Webhook membre_retire_equipe : membre id=' . $membreId . ' ← poste id=' . $posteId);
+    }
+
+    return true;
+}
+
+/** Trouve le premier membre ayant le rôle 'admin' dans le module Administration. */
+function membre_par_role(string $role): ?array
+{
+    $req = base()->prepare(
+        'SELECT m.* FROM membres m
+         JOIN module_membres mm ON mm.membre_id = m.id
+         JOIN modules md ON md.id = mm.module_id
+         WHERE m.statut = ? AND mm.role = ? AND md.slug = ?
+         ORDER BY m.id LIMIT 1'
+    );
+    $req->execute(['actif', $role, 'administration']);
+    return $req->fetch();
+}

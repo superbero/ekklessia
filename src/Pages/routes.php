@@ -53,4 +53,8 @@ return [
     'emails'             => ['fichier' => 'admin/emails', 'acces' => 'admin'],
     // Lancer le robot à la main (en ligne, la tâche planifiée d'Infomaniak le fait)
     'robot'              => ['fichier' => 'admin/robot', 'acces' => 'admin'],
+
+    // Webhook SetlyMusic → Ekklesia : appels serveur-à-serveur (pas de CSRF,
+    // authentification par l'en-tête X-Sync-Token dans la page elle-même).
+    'webhook/setly'      => ['fichier' => 'admin/webhook-setly', 'acces' => 'public', 'csrf' => false],
 ];
