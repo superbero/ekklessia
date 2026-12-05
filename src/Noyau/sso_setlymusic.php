@@ -391,16 +391,26 @@ function sso_setlymusic_webhook_membre_equipe(array $événement, bool $ajouter)
     return true;
 }
 
-/** Trouve le premier membre ayant le rôle 'admin' dans le module Administration. */
+/** Trouve le premier membre ayant le rôle 'admin' (pour créer des événements depuis le webhook). */
 function membre_par_role(string $role): ?array
 {
-    $req = base()->prepare(
-        'SELECT m.* FROM membres m
-         JOIN module_membres mm ON mm.membre_id = m.id
-         JOIN modules md ON md.id = mm.module_id
-         WHERE m.statut = ? AND mm.role = ? AND md.slug = ?
-         ORDER BY m.id LIMIT 1'
-    );
-    $req->execute(['actif', $role, 'administration']);
-    return $req->fetch();
+    if ($role === 'admin') {
+        // Les admins ne sont pas enregistrés dans module_membres pour le module
+        // Administration : ils sont calculés (est_admin = 1 dans la table membres).
+        $req = base()->prepare(
+            "SELECT * FROM membres WHERE statut = 'actif' AND est_admin = 1 ORDER BY id LIMIT 1"
+        );
+        $req->execute([]);
+    } else {
+        $req = base()->prepare(
+            'SELECT m.* FROM membres m
+             JOIN module_membres mm ON mm.membre_id = m.id
+             JOIN modules md ON md.id = mm.module_id
+             WHERE m.statut = ? AND mm.role = ? AND md.slug = ?
+             ORDER BY m.id LIMIT 1'
+        );
+        $req->execute(['actif', $role, 'administration']);
+    }
+    $resultat = $req->fetch();
+    return $resultat === false ? null : $resultat;
 }
