@@ -57,4 +57,12 @@ return [
     // Webhook SetlyMusic → Ekklesia : appels serveur-à-serveur (pas de CSRF,
     // authentification par l'en-tête X-Sync-Token dans la page elle-même).
     'webhook/setly'      => ['fichier' => 'admin/webhook-setly', 'acces' => 'public', 'csrf' => false],
+
+    // Import chants Setly → Ekklesia (admins uniquement).
+    // Nécessite de déposer le dump SQL dans /tmp/setly_chants_dump.sql
+    // depuis le conteneur Setly.
+    'import/setly-chants'  => ['fichier' => 'admin/import-setly-chants', 'acces' => 'admin'],
+
+    // Notifications WhatsApp pour le planning (responsables du module).
+    'planning/whatsapp'    => ['fichier' => 'planning/whatsapp', 'acces' => 'membre', 'brique' => 'planning'],
 ];
