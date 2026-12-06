@@ -19,13 +19,16 @@ if ($action === 'ajouter') {
     $resultat = planning_ajouter_indisponibilites($id, $saisie['du'], $saisie['au']);
     if ($resultat === true) {
         message_flash('C\'est noté. Les responsables seront prévenus s\'ils te programment ce jour-là.');
+        sso_setlymusic_notifier_indisponibilite($id, $saisie['du'], $saisie['au'], true);
         rediriger($adresse);
     }
     $erreur = $resultat;   // on réaffiche le formulaire avec ce qui avait été choisi
 }
 
 if ($action === 'supprimer') {
-    planning_supprimer_indisponibilite($id, champ('date'));
+    $date = champ('date');
+    planning_supprimer_indisponibilite($id, $date);
+    sso_setlymusic_notifier_indisponibilite($id, $date, $date, false);
     message_flash('Tu es de nouveau disponible ce jour-là.');
     rediriger($adresse);
 }

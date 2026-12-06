@@ -414,3 +414,51 @@ function membre_par_role(string $role): ?array
     $resultat = $req->fetch();
     return $resultat === false ? null : $resultat;
 }
+
+/**
+ * Notifie SetlyMusic qu'un membre a déclaré ou retiré des indisponibilités.
+ * Setly peut alors ne plus le proposer aux postes ces jours-là.
+ * En cas d'échec, l'indisponibilité Ekklesia n'est pas bloquée : on écrit un log.
+ *
+ * @param string $date_debut Premier jour d'indisponibilité (YYYY-MM-DD)
+ * @param string $date_fin   Dernier jour d'indisponibilité (YYYY-MM-DD)
+ * @param bool   $ajouter    true = déclaration, false = retrait
+ */
+function sso_setlymusic_notifier_indisponibilite(int $membre_id, string $date_debut, string $date_fin, bool $ajouter): void
+{
+    $c = sso_setlymusic_config();
+    $urlBase = rtrim((string) ($c['url_base'] ?? ''), '/');
+    $secret  = (string) ($c['sync_secret'] ?? '');
+    if ($urlBase === '' || $secret === '' || str_starts_with($secret, 'CHANGER')) {
+        return; // pas de notification si Setly n'est pas configuré
+    }
+
+    $url = $urlBase . '/indisponibilites_ekklesia.php';
+    $donnees = http_build_query([
+        'ekklesia_id' => $membre_id,
+        'date_debut'  => $date_debut,
+        'date_fin'    => $date_fin,
+        'action'      => $ajouter ? 'ajouter' : 'supprimer',
+    ]);
+
+    $contexte = stream_context_create([
+        'http' => [
+            'method'  => 'POST',
+            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n"
+                       . "X-Sync-Token: $secret\r\n"
+                       . "Timeout: 5\r\n",
+            'content' => $donnees,
+            'timeout' => 5,
+        ],
+    ]);
+
+    $resultat = @file_get_contents($url, false, $contexte);
+    if ($resultat === false) {
+        sso_setlymusic_log('Échec notification indisponibilité Setly : membre id=' . $membre_id . ' action=' . ($ajouter ? 'ajouter' : 'supprimer'));
+        return;
+    }
+    $reponse = json_decode($resultat, true);
+    if (!is_array($reponse) || ($reponse['succes'] ?? false) !== true) {
+        sso_setlymusic_log('Réponse Setly inattendue (indisponibilité membre id=' . $membre_id . ') : ' . $resultat);
+    }
+}
