@@ -57,3 +57,22 @@
     <?= $bloc['contenu'] /* déjà échappé par le template de la brique */ ?>
   </section>
 <?php endforeach; ?>
+
+<!-- BLOC : Demandes en attente (pour les admins et responsables de services) -->
+<?php if (!empty($demandes_en_attente)): ?>
+<section class="carte">
+  <h2>Demandes en attente <span class="badge-notif"><?= count($demandes_en_attente) ?></span></h2>
+  <p class="discret">Ces personnes demandent à rejoindre un service que vous gérez. Décidez depuis Administration › Tous les comptes › Demandes.</p>
+  <ul class="liste-demandes">
+    <?php foreach ($demandes_en_attente as $personne): ?>
+      <li>
+        <strong><?= e($personne['prenom'] . ' ' . $personne['nom']) ?></strong>
+        (<?= e($personne['email']) ?>)
+        <?php if (!empty($personne['demandes'])): ?>
+          – <?= implode(', ', array_map(fn($d) => e($d['nom']), $personne['demandes'])) ?>
+        <?php endif; ?>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+<?php endif; ?>

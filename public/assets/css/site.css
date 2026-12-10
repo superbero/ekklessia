@@ -1134,3 +1134,37 @@ section {
 .mise-a-jour { margin-top: 32px; font-size: 14px; color: var(--muted); }
 /* Une information légale pas encore remplie (config/app.php) : bien visible */
 .a-completer-legal { background: #fff1dc; color: #8a4a06; padding: 0 4px; border-radius: 3px; }
+
+/* ---------------------------------------------------------------------
+   17. BADGES DE NOTIFICATION (demandes d'accès en attente)
+   Affichés à côté d'un module ou d'Administration dans le menu Ekklesia.
+   --------------------------------------------------------------------- */
+
+/* Petit badge rouge avec le nombre de demandes en attente */
+.badge-notif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  background: var(--orange-texte);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 11px;
+  border-radius: 10px;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+/* Le badge est plus visible au survol du lien */
+.menu a:hover .badge-notif {
+  background: var(--orange-fonce);
+}
+
+/* Sur le tableau de bord, le badge apparaît aussi dans l'onglet */
+.onglets a .badge-notif {
+  margin-left: 4px;
+  font-size: 10px;
+}

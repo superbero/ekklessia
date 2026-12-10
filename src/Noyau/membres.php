@@ -283,6 +283,51 @@ function demandes_a_traiter(array $membre): array
 }
 
 /**
+ * Nombre de demandes en attente pour ce membre.
+ * Admin : toutes les demandes de tous les services + inscriptions en attente.
+ * Responsable : seulement les demandes pour ses services.
+ *
+ * @return int Nombre de demandes à traiter.
+ */
+function demandes_en_attente_count(array $membre): int
+{
+    $admin = est_admin($membre);
+    $services = $admin ? [] : services_geres_par($membre);
+    if (!$admin && $services === []) {
+        return 0;
+    }
+
+    $sql = "SELECT COUNT(*) AS nb
+            FROM module_membres mm
+            JOIN modules m ON m.id = mm.module_id
+            WHERE mm.statut = 'demande'";
+    $parametres = [];
+
+    if (!$admin) {
+        $sql .= " AND m.id IN (" . implode(',', array_fill(0, count($services), '?')) . ')';
+        $parametres = $services;
+    }
+
+    $req = base()->prepare($sql);
+    $req->execute($parametres);
+    return (int) $req->fetchColumn();
+}
+
+/**
+ * Nombre de demandes en attente pour un module donné.
+ * Utilisé pour afficher un badge à côté du module dans le menu.
+ */
+function demandes_du_module_count(int $module_id): int
+{
+    $req = base()->prepare(
+        "SELECT COUNT(*) FROM module_membres
+         WHERE module_id = ? AND statut = 'demande'"
+    );
+    $req->execute([$module_id]);
+    return (int) $req->fetchColumn();
+}
+
+/**
  * Accepte ou refuse une demande pour rejoindre un module.
  * Les droits sont vérifiés ici aussi : une page qui oublierait de le faire
  * ne doit pas permettre à un responsable de décider pour un autre service.
@@ -326,6 +371,14 @@ function rejoindre_module(int $membre_id, array $module): void
          ON DUPLICATE KEY UPDATE role = 'membre', statut = VALUES(statut), demande_le = NOW(),
                                  decide_le = VALUES(decide_le), decide_par = NULL"
     )->execute([$module['id'], $membre_id, $groupe ? 'accepte' : 'demande', $groupe ? date('Y-m-d H:i:s') : null]);
+
+    // Envoyer un email aux responsables du module lorsqu'une demande est créée (pour les services)
+    if (!$groupe) {
+        $responsables = responsabilites_module($module['id']);
+        foreach ($responsables as $responsable) {
+            envoyer_email_demande_module($responsable['email'], $responsable['prenom'] . ' ' . $responsable['nom'], $module, $membre_id);
+        }
+    }
 }
 
 // ------------------------------------------------------------

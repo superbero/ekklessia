@@ -34,9 +34,16 @@ foreach ($mes_modules as $module) {
     }
 }
 
+// Demandes en attente pour ce membre (admins et responsables de services)
+$demandes_en_attente = [];
+if (est_admin($membre) || services_geres_par($membre) !== []) {
+    $demandes_en_attente = demandes_a_traiter($membre);
+}
+
 afficher_page('Tableau de bord', 'membres/tableau-de-bord', [
-    'membre'       => $membre,
-    'mes_services' => $mes_services,
-    'mes_fichiers' => $mes_fichiers,
-    'blocs'        => contributions('tableau_de_bord', $membre),
+    'membre'                => $membre,
+    'mes_services'          => $mes_services,
+    'mes_fichiers'          => $mes_fichiers,
+    'blocs'                 => contributions('tableau_de_bord', $membre),
+    'demandes_en_attente'   => $demandes_en_attente,
 ]);

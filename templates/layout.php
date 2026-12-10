@@ -14,8 +14,12 @@ $titre_onglet = $module ? $titre . ' · ' . $module['nom'] : $titre;
 
 /** Un lien du menu (fonction locale pour ne pas répéter le HTML 4 fois). */
 $lien_menu = function (array $lien): string {
+    $badge = '';
+    if (!empty($lien['notifications']) && (int) $lien['notifications'] > 0) {
+        $badge = '<span class="badge-notif">' . e((int) $lien['notifications']) . '</span>';
+    }
     return '<li><a href="' . e($lien['url']) . '"' . ($lien['actif'] ? ' class="actif" aria-current="page"' : '') . '>'
-         . icone($lien['icone']) . '<span>' . e($lien['titre']) . '</span></a></li>';
+         . icone($lien['icone']) . '<span>' . e($lien['titre']) . '</span>' . $badge . '</a></li>';
 };
 ?>
 <!doctype html>
@@ -26,6 +30,7 @@ $lien_menu = function (array $lien): string {
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($titre_onglet) ?> · <?= e(APP_NOM) ?></title>
 <link rel="stylesheet" href="<?= e(asset('css/ekklesia.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
 <link rel="icon" type="image/png" href="<?= e(asset('img/flamme.png')) ?>">
 </head>
 <body class="ekklesia">
@@ -59,7 +64,7 @@ $lien_menu = function (array $lien): string {
     <?php endif; ?>
     <?php $setlyUrl = reglage('setly_url_menu'); ?>
     <?php if (!empty($setlyUrl)): ?>
-      <a href="<?= e($setlyUrl) ?>" target="_blank" rel="noopener noreferrer">Setly Music ↗</a>
+      <a href="<?= e($setlyUrl) ?>" target="_blank" rel="noopener noreferrer" class="setly-lien">Setly Music ↗</a>
     <?php endif; ?>
 
     <?php if ($menu['autres_modules']): ?>
@@ -133,5 +138,6 @@ $lien_menu = function (array $lien): string {
 
 <div class="voile" data-fermer-menu hidden></div>
 <script src="<?= e(asset('js/ekklesia.js')) ?>" defer></script>
+<script src="<?= e(asset('js/site.js')) ?>" defer></script>
 </body>
 </html>

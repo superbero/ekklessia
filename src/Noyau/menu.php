@@ -66,8 +66,15 @@ function menu_membre(array $membre): array
             'actif' => $module_actuel !== null && $module_actuel['id'] === $module['id'],
         ];
 
+        // Badge de notifications : nombre de demandes en attente pour ce module
+        // (seulement pour les services que la personne gère)
+        if ($module['type'] === 'service' && peut_decider_demande($membre, $module['id'])) {
+            $lien['notifications'] = demandes_du_module_count($module['id']);
+        }
+
         if ($module['type'] === 'administration') {
             $lien['icone'] = 'reglages';
+            $lien['notifications'] = demandes_en_attente_count($membre);
             $menu['administration'] = $lien;
         } else {
             $menu['mes_modules'][] = $lien;
